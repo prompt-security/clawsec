@@ -2,7 +2,7 @@
   "version": 1,
   "repository": "prompt-security/clawsec",
   "archive_started_at": "2026-06-11T05:30:48.094Z",
-  "updated_at": "2026-11-30T03:27:13.656Z",
+  "updated_at": "2026-12-01T03:34:18.183Z",
   "daily": {
     "views": [
       {
@@ -939,6 +939,11 @@
         "timestamp": "2026-11-28T00:00:00Z",
         "count": 15,
         "uniques": 14
+      },
+      {
+        "timestamp": "2026-11-29T00:00:00Z",
+        "count": 23,
+        "uniques": 18
       }
     ],
     "clones": [
@@ -1876,6 +1881,11 @@
         "timestamp": "2026-11-28T00:00:00Z",
         "count": 286,
         "uniques": 125
+      },
+      {
+        "timestamp": "2026-11-29T00:00:00Z",
+        "count": 250,
+        "uniques": 92
       }
     ]
   },
@@ -11226,6 +11236,57 @@
             "referrer": "linkedin.com",
             "count": 2,
             "uniques": 2
+          },
+          {
+            "referrer": "Bing",
+            "count": 1,
+            "uniques": 1
+          },
+          {
+            "referrer": "alimabsoute.github.io",
+            "count": 1,
+            "uniques": 1
+          },
+          {
+            "referrer": "waytoagi.feishu.cn",
+            "count": 1,
+            "uniques": 1
+          },
+          {
+            "referrer": "youtube.com",
+            "count": 1,
+            "uniques": 1
+          }
+        ]
+      },
+      {
+        "captured_at": "2026-12-01T03:34:18.183Z",
+        "date": "2026-12-01",
+        "entries": [
+          {
+            "referrer": "github.com",
+            "count": 62,
+            "uniques": 51
+          },
+          {
+            "referrer": "Google",
+            "count": 17,
+            "uniques": 16
+          },
+          {
+            "referrer": "link.zhihu.com",
+            "count": 6,
+            "uniques": 6
+          },
+          {
+            "referrer": "prompt.security",
+            "count": 4,
+            "uniques": 4
+          },
+          {
+            "referrer": "linkedin.com",
+            "count": 2,
+            "uniques": 1
           },
           {
             "referrer": "Bing",
@@ -22668,6 +22729,72 @@
             "uniques": 3
           }
         ]
+      },
+      {
+        "captured_at": "2026-12-01T03:34:18.183Z",
+        "date": "2026-12-01",
+        "entries": [
+          {
+            "path": "/prompt-security/clawsec",
+            "title": "Overview",
+            "count": 173,
+            "uniques": 139
+          },
+          {
+            "path": "/prompt-security/clawsec/issues",
+            "title": "/issues",
+            "count": 15,
+            "uniques": 11
+          },
+          {
+            "path": "/prompt-security/clawsec/discussions",
+            "title": "/discussions",
+            "count": 12,
+            "uniques": 5
+          },
+          {
+            "path": "/prompt-security/clawsec/pull/415",
+            "title": "/pull/415",
+            "count": 12,
+            "uniques": 2
+          },
+          {
+            "path": "/prompt-security/clawsec/pulls",
+            "title": "/pulls",
+            "count": 11,
+            "uniques": 8
+          },
+          {
+            "path": "/prompt-security/clawsec/tree/main/skills",
+            "title": "/tree/main/skills",
+            "count": 7,
+            "uniques": 5
+          },
+          {
+            "path": "/prompt-security/clawsec/releases/tag/nanoclaw-traffic-guardian-v0.0.2",
+            "title": "/releases/tag/nanoclaw-traffic-guardian-v0.0.2",
+            "count": 6,
+            "uniques": 4
+          },
+          {
+            "path": "/prompt-security/clawsec/blob/main/skills/openclaw-audit-watchdog/SKILL.md",
+            "title": "/blob/main/skills/openclaw-audit-watchdog/SKILL.md",
+            "count": 5,
+            "uniques": 5
+          },
+          {
+            "path": "/prompt-security/clawsec/issues/139",
+            "title": "/issues/139",
+            "count": 4,
+            "uniques": 4
+          },
+          {
+            "path": "/prompt-security/clawsec/blob/main/public/video/soul-guardian-demo.mp4",
+            "title": "/blob/main/public/video/soul-guardian-demo.mp4",
+            "count": 4,
+            "uniques": 3
+          }
+        ]
       }
     ]
   },
@@ -24746,6 +24873,18 @@
       "clones_window": {
         "count": 4717,
         "uniques": 1364
+      }
+    },
+    {
+      "captured_at": "2026-12-01T03:34:18.183Z",
+      "date": "2026-12-01",
+      "views_window": {
+        "count": 351,
+        "uniques": 199
+      },
+      "clones_window": {
+        "count": 4697,
+        "uniques": 1337
       }
     }
   ]
