@@ -1,6 +1,6 @@
 {
   "version": "0.1.0",
-  "updated": "2026-12-01T06:06:59Z",
+  "updated": "2026-12-05T06:05:00Z",
   "description": "Provisional ClawSec advisory feed for public GitHub Security Advisories that do not yet have CVE identifiers.",
   "stale_after_days": 60,
   "semantics": {
@@ -222,8 +222,8 @@
     {
       "id": "GHSA-pw3x-g8v8-fvj2",
       "ghsa_id": "GHSA-pw3x-g8v8-fvj2",
-      "cve_id": null,
-      "status": "active",
+      "cve_id": "CVE-2026-145077",
+      "status": "matured",
       "stale": false,
       "stale_after_days": 60,
       "severity": "high",
@@ -242,16 +242,17 @@
       "platforms": [
         "openclaw"
       ],
-      "action": "Review the GitHub Security Advisory and update affected components; no CVE is assigned yet.",
+      "action": "Track CVE-2026-145077 in the canonical CVE advisory feed and verify affected components.",
       "published": "2026-11-19T02:01:59Z",
       "updated": "2026-11-19T02:01:59Z",
       "references": [
-        "https://github.com/openclaw/openclaw/security/advisories/GHSA-pw3x-g8v8-fvj2"
+        "https://github.com/openclaw/openclaw/security/advisories/GHSA-pw3x-g8v8-fvj2",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-145077"
       ],
       "source": "GitHub Security Advisory",
       "repository": "openclaw/openclaw",
       "github_advisory_url": "https://github.com/openclaw/openclaw/security/advisories/GHSA-pw3x-g8v8-fvj2",
-      "nvd_url": null,
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145077",
       "cvss_score": 8.8,
       "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
       "cwe_ids": [
@@ -261,7 +262,8 @@
         "doctoroakin"
       ],
       "aliases": [
-        "GHSA-pw3x-g8v8-fvj2"
+        "GHSA-pw3x-g8v8-fvj2",
+        "CVE-2026-145077"
       ]
     },
     {
