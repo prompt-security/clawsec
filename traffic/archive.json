@@ -2,7 +2,7 @@
   "version": 1,
   "repository": "prompt-security/clawsec",
   "archive_started_at": "2026-06-11T05:30:48.094Z",
-  "updated_at": "2026-12-06T03:24:04.886Z",
+  "updated_at": "2026-12-07T03:27:06.207Z",
   "daily": {
     "views": [
       {
@@ -968,6 +968,11 @@
       {
         "timestamp": "2026-12-04T00:00:00Z",
         "count": 13,
+        "uniques": 13
+      },
+      {
+        "timestamp": "2026-12-05T00:00:00Z",
+        "count": 15,
         "uniques": 13
       }
     ],
@@ -1936,6 +1941,11 @@
         "timestamp": "2026-12-04T00:00:00Z",
         "count": 174,
         "uniques": 107
+      },
+      {
+        "timestamp": "2026-12-05T00:00:00Z",
+        "count": 248,
+        "uniques": 89
       }
     ]
   },
@@ -11630,6 +11640,62 @@
           },
           {
             "referrer": "reddit.com",
+            "count": 1,
+            "uniques": 1
+          }
+        ]
+      },
+      {
+        "captured_at": "2026-12-07T03:27:06.207Z",
+        "date": "2026-12-07",
+        "entries": [
+          {
+            "referrer": "github.com",
+            "count": 67,
+            "uniques": 59
+          },
+          {
+            "referrer": "Google",
+            "count": 13,
+            "uniques": 13
+          },
+          {
+            "referrer": "prompt.security",
+            "count": 10,
+            "uniques": 9
+          },
+          {
+            "referrer": "link.zhihu.com",
+            "count": 7,
+            "uniques": 7
+          },
+          {
+            "referrer": "linkedin.com",
+            "count": 5,
+            "uniques": 2
+          },
+          {
+            "referrer": "statics.teams.cdn.office.net",
+            "count": 2,
+            "uniques": 2
+          },
+          {
+            "referrer": "Bing",
+            "count": 1,
+            "uniques": 1
+          },
+          {
+            "referrer": "alimabsoute.github.io",
+            "count": 1,
+            "uniques": 1
+          },
+          {
+            "referrer": "instagram.com",
+            "count": 1,
+            "uniques": 1
+          },
+          {
+            "referrer": "learnopenclaw.waytoagi.com",
             "count": 1,
             "uniques": 1
           }
@@ -23450,6 +23516,72 @@
             "uniques": 3
           }
         ]
+      },
+      {
+        "captured_at": "2026-12-07T03:27:06.207Z",
+        "date": "2026-12-07",
+        "entries": [
+          {
+            "path": "/prompt-security/clawsec",
+            "title": "Overview",
+            "count": 192,
+            "uniques": 167
+          },
+          {
+            "path": "/prompt-security/clawsec/pulls",
+            "title": "/pulls",
+            "count": 12,
+            "uniques": 8
+          },
+          {
+            "path": "/prompt-security/clawsec/discussions",
+            "title": "/discussions",
+            "count": 9,
+            "uniques": 4
+          },
+          {
+            "path": "/prompt-security/clawsec/issues",
+            "title": "/issues",
+            "count": 5,
+            "uniques": 5
+          },
+          {
+            "path": "/prompt-security/clawsec/releases/tag/nanoclaw-traffic-guardian-v0.0.2",
+            "title": "/releases/tag/nanoclaw-traffic-guardian-v0.0.2",
+            "count": 5,
+            "uniques": 4
+          },
+          {
+            "path": "/prompt-security/clawsec/tree/main/skills",
+            "title": "/tree/main/skills",
+            "count": 4,
+            "uniques": 4
+          },
+          {
+            "path": "/prompt-security/clawsec/pull/424",
+            "title": "/pull/424",
+            "count": 4,
+            "uniques": 1
+          },
+          {
+            "path": "/prompt-security/clawsec/blob/main/README.md",
+            "title": "/blob/main/README.md",
+            "count": 3,
+            "uniques": 3
+          },
+          {
+            "path": "/prompt-security/clawsec/blob/main/public/video/soul-guardian-demo.mp4",
+            "title": "/blob/main/public/video/soul-guardian-demo.mp4",
+            "count": 3,
+            "uniques": 3
+          },
+          {
+            "path": "/prompt-security/clawsec/blob/main/skills/openclaw-audit-watchdog/SKILL.md",
+            "title": "/blob/main/skills/openclaw-audit-watchdog/SKILL.md",
+            "count": 3,
+            "uniques": 3
+          }
+        ]
       }
     ]
   },
@@ -25600,6 +25732,18 @@
       "clones_window": {
         "count": 3987,
         "uniques": 1297
+      }
+    },
+    {
+      "captured_at": "2026-12-07T03:27:06.207Z",
+      "date": "2026-12-07",
+      "views_window": {
+        "count": 356,
+        "uniques": 226
+      },
+      "clones_window": {
+        "count": 4019,
+        "uniques": 1282
       }
     }
   ]
