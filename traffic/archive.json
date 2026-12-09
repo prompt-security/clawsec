@@ -2,7 +2,7 @@
   "version": 1,
   "repository": "prompt-security/clawsec",
   "archive_started_at": "2026-06-11T05:30:48.094Z",
-  "updated_at": "2026-12-08T03:24:05.054Z",
+  "updated_at": "2026-12-09T03:28:49.296Z",
   "daily": {
     "views": [
       {
@@ -979,6 +979,11 @@
         "timestamp": "2026-12-06T00:00:00Z",
         "count": 29,
         "uniques": 24
+      },
+      {
+        "timestamp": "2026-12-07T00:00:00Z",
+        "count": 21,
+        "uniques": 18
       }
     ],
     "clones": [
@@ -1956,6 +1961,11 @@
         "timestamp": "2026-12-06T00:00:00Z",
         "count": 221,
         "uniques": 89
+      },
+      {
+        "timestamp": "2026-12-07T00:00:00Z",
+        "count": 430,
+        "uniques": 137
       }
     ]
   },
@@ -11762,6 +11772,62 @@
           },
           {
             "referrer": "instagram.com",
+            "count": 1,
+            "uniques": 1
+          }
+        ]
+      },
+      {
+        "captured_at": "2026-12-09T03:28:49.296Z",
+        "date": "2026-12-09",
+        "entries": [
+          {
+            "referrer": "github.com",
+            "count": 53,
+            "uniques": 49
+          },
+          {
+            "referrer": "prompt.security",
+            "count": 14,
+            "uniques": 12
+          },
+          {
+            "referrer": "linkedin.com",
+            "count": 14,
+            "uniques": 11
+          },
+          {
+            "referrer": "Google",
+            "count": 12,
+            "uniques": 12
+          },
+          {
+            "referrer": "link.zhihu.com",
+            "count": 5,
+            "uniques": 5
+          },
+          {
+            "referrer": "com.linkedin.android",
+            "count": 4,
+            "uniques": 4
+          },
+          {
+            "referrer": "reddit.com",
+            "count": 2,
+            "uniques": 2
+          },
+          {
+            "referrer": "statics.teams.cdn.office.net",
+            "count": 2,
+            "uniques": 2
+          },
+          {
+            "referrer": "Bing",
+            "count": 1,
+            "uniques": 1
+          },
+          {
+            "referrer": "alimabsoute.github.io",
             "count": 1,
             "uniques": 1
           }
@@ -23714,6 +23780,72 @@
             "uniques": 3
           }
         ]
+      },
+      {
+        "captured_at": "2026-12-09T03:28:49.296Z",
+        "date": "2026-12-09",
+        "entries": [
+          {
+            "path": "/prompt-security/clawsec",
+            "title": "Overview",
+            "count": 201,
+            "uniques": 175
+          },
+          {
+            "path": "/prompt-security/clawsec/pulls",
+            "title": "/pulls",
+            "count": 12,
+            "uniques": 9
+          },
+          {
+            "path": "/prompt-security/clawsec/discussions",
+            "title": "/discussions",
+            "count": 9,
+            "uniques": 4
+          },
+          {
+            "path": "/prompt-security/clawsec/issues",
+            "title": "/issues",
+            "count": 6,
+            "uniques": 6
+          },
+          {
+            "path": "/prompt-security/clawsec/tree/main/skills",
+            "title": "/tree/main/skills",
+            "count": 5,
+            "uniques": 5
+          },
+          {
+            "path": "/prompt-security/clawsec/pull/424",
+            "title": "/pull/424",
+            "count": 4,
+            "uniques": 1
+          },
+          {
+            "path": "/prompt-security/clawsec/blob/main/README.md",
+            "title": "/blob/main/README.md",
+            "count": 3,
+            "uniques": 3
+          },
+          {
+            "path": "/prompt-security/clawsec/blob/main/skills/openclaw-audit-watchdog/SKILL.md",
+            "title": "/blob/main/skills/openclaw-audit-watchdog/SKILL.md",
+            "count": 3,
+            "uniques": 3
+          },
+          {
+            "path": "/prompt-security/clawsec/releases/tag/nanoclaw-traffic-guardian-v0.0.2",
+            "title": "/releases/tag/nanoclaw-traffic-guardian-v0.0.2",
+            "count": 3,
+            "uniques": 3
+          },
+          {
+            "path": "/prompt-security/clawsec/wiki",
+            "title": "/wiki",
+            "count": 3,
+            "uniques": 3
+          }
+        ]
       }
     ]
   },
@@ -25888,6 +26020,18 @@
       "clones_window": {
         "count": 3919,
         "uniques": 1279
+      }
+    },
+    {
+      "captured_at": "2026-12-09T03:28:49.296Z",
+      "date": "2026-12-09",
+      "views_window": {
+        "count": 343,
+        "uniques": 236
+      },
+      "clones_window": {
+        "count": 3924,
+        "uniques": 1307
       }
     }
   ]

@@ -1,9 +1,9 @@
 {
   "version": 1,
   "repository": "prompt-security/clawsec",
-  "generated_at": "2026-12-08T03:24:05.054Z",
+  "generated_at": "2026-12-09T03:28:49.296Z",
   "archive_started_at": "2026-06-11T05:30:48.094Z",
-  "updated_at": "2026-12-08T03:24:05.054Z",
+  "updated_at": "2026-12-09T03:28:49.296Z",
   "source": {
     "api": "GitHub REST repository traffic endpoints",
     "retention_limit": "GitHub exposes roughly the last 14 days; this archive keeps daily snapshots long term.",
@@ -13,83 +13,83 @@
     "views": {
       "last_14_days": {
         "days": 14,
-        "count": 300,
-        "sum_daily_uniques": 226,
+        "count": 298,
+        "sum_daily_uniques": 229,
         "unique_semantics": "sum_of_daily_uniques",
-        "first_date": "2026-11-25",
-        "last_date": "2026-12-06"
+        "first_date": "2026-11-26",
+        "last_date": "2026-12-07"
       },
       "last_30_days": {
         "days": 30,
         "count": 718,
-        "sum_daily_uniques": 500,
+        "sum_daily_uniques": 509,
         "unique_semantics": "sum_of_daily_uniques",
-        "first_date": "2026-11-09",
-        "last_date": "2026-12-06"
+        "first_date": "2026-11-10",
+        "last_date": "2026-12-07"
       },
       "last_90_days": {
         "days": 90,
-        "count": 3007,
-        "sum_daily_uniques": 1861,
+        "count": 2969,
+        "sum_daily_uniques": 1855,
         "unique_semantics": "sum_of_daily_uniques",
-        "first_date": "2026-09-10",
-        "last_date": "2026-12-06"
+        "first_date": "2026-09-11",
+        "last_date": "2026-12-07"
       },
       "last_365_days": {
         "days": 365,
-        "count": 8195,
-        "sum_daily_uniques": 4807,
+        "count": 8216,
+        "sum_daily_uniques": 4825,
         "unique_semantics": "sum_of_daily_uniques",
         "first_date": "2026-05-26",
-        "last_date": "2026-12-06"
+        "last_date": "2026-12-07"
       },
       "all_time": {
-        "count": 8195,
-        "sum_daily_uniques": 4807,
+        "count": 8216,
+        "sum_daily_uniques": 4825,
         "unique_semantics": "sum_of_daily_uniques",
         "first_date": "2026-05-26",
-        "last_date": "2026-12-06"
+        "last_date": "2026-12-07"
       }
     },
     "clones": {
       "last_14_days": {
         "days": 14,
-        "count": 3285,
-        "sum_daily_uniques": 1394,
+        "count": 3487,
+        "sum_daily_uniques": 1429,
         "unique_semantics": "sum_of_daily_uniques",
-        "first_date": "2026-11-25",
-        "last_date": "2026-12-06"
+        "first_date": "2026-11-26",
+        "last_date": "2026-12-07"
       },
       "last_30_days": {
         "days": 30,
-        "count": 8753,
-        "sum_daily_uniques": 3179,
+        "count": 8407,
+        "sum_daily_uniques": 3190,
         "unique_semantics": "sum_of_daily_uniques",
-        "first_date": "2026-11-09",
-        "last_date": "2026-12-06"
+        "first_date": "2026-11-10",
+        "last_date": "2026-12-07"
       },
       "last_90_days": {
         "days": 90,
-        "count": 22019,
-        "sum_daily_uniques": 8366,
+        "count": 22319,
+        "sum_daily_uniques": 8404,
         "unique_semantics": "sum_of_daily_uniques",
-        "first_date": "2026-09-10",
-        "last_date": "2026-12-06"
+        "first_date": "2026-09-11",
+        "last_date": "2026-12-07"
       },
       "last_365_days": {
         "days": 365,
-        "count": 47845,
-        "sum_daily_uniques": 15439,
+        "count": 48275,
+        "sum_daily_uniques": 15576,
         "unique_semantics": "sum_of_daily_uniques",
         "first_date": "2026-05-26",
-        "last_date": "2026-12-06"
+        "last_date": "2026-12-07"
       },
       "all_time": {
-        "count": 47845,
-        "sum_daily_uniques": 15439,
+        "count": 48275,
+        "sum_daily_uniques": 15576,
         "unique_semantics": "sum_of_daily_uniques",
         "first_date": "2026-05-26",
-        "last_date": "2026-12-06"
+        "last_date": "2026-12-07"
       }
     }
   },
@@ -1069,6 +1069,11 @@
         "timestamp": "2026-12-06T00:00:00Z",
         "count": 29,
         "uniques": 24
+      },
+      {
+        "timestamp": "2026-12-07T00:00:00Z",
+        "count": 21,
+        "uniques": 18
       }
     ],
     "clones": [
@@ -2046,43 +2051,53 @@
         "timestamp": "2026-12-06T00:00:00Z",
         "count": 221,
         "uniques": 89
+      },
+      {
+        "timestamp": "2026-12-07T00:00:00Z",
+        "count": 430,
+        "uniques": 137
       }
     ]
   },
   "latest_snapshots": {
     "referrers": {
-      "captured_at": "2026-12-08T03:24:05.054Z",
-      "date": "2026-12-08",
+      "captured_at": "2026-12-09T03:28:49.296Z",
+      "date": "2026-12-09",
       "entries": [
         {
           "referrer": "github.com",
-          "count": 58,
-          "uniques": 53
-        },
-        {
-          "referrer": "Google",
-          "count": 13,
-          "uniques": 13
+          "count": 53,
+          "uniques": 49
         },
         {
           "referrer": "prompt.security",
-          "count": 11,
-          "uniques": 10
+          "count": 14,
+          "uniques": 12
         },
         {
           "referrer": "linkedin.com",
-          "count": 11,
-          "uniques": 8
+          "count": 14,
+          "uniques": 11
+        },
+        {
+          "referrer": "Google",
+          "count": 12,
+          "uniques": 12
         },
         {
           "referrer": "link.zhihu.com",
-          "count": 6,
-          "uniques": 6
+          "count": 5,
+          "uniques": 5
         },
         {
           "referrer": "com.linkedin.android",
           "count": 4,
           "uniques": 4
+        },
+        {
+          "referrer": "reddit.com",
+          "count": 2,
+          "uniques": 2
         },
         {
           "referrer": "statics.teams.cdn.office.net",
@@ -2098,23 +2113,18 @@
           "referrer": "alimabsoute.github.io",
           "count": 1,
           "uniques": 1
-        },
-        {
-          "referrer": "instagram.com",
-          "count": 1,
-          "uniques": 1
         }
       ]
     },
     "paths": {
-      "captured_at": "2026-12-08T03:24:05.054Z",
-      "date": "2026-12-08",
+      "captured_at": "2026-12-09T03:28:49.296Z",
+      "date": "2026-12-09",
       "entries": [
         {
           "path": "/prompt-security/clawsec",
           "title": "Overview",
-          "count": 198,
-          "uniques": 174
+          "count": 201,
+          "uniques": 175
         },
         {
           "path": "/prompt-security/clawsec/pulls",
@@ -2141,12 +2151,6 @@
           "uniques": 5
         },
         {
-          "path": "/prompt-security/clawsec/releases/tag/nanoclaw-traffic-guardian-v0.0.2",
-          "title": "/releases/tag/nanoclaw-traffic-guardian-v0.0.2",
-          "count": 4,
-          "uniques": 3
-        },
-        {
           "path": "/prompt-security/clawsec/pull/424",
           "title": "/pull/424",
           "count": 4,
@@ -2159,14 +2163,20 @@
           "uniques": 3
         },
         {
-          "path": "/prompt-security/clawsec/blob/main/public/video/soul-guardian-demo.mp4",
-          "title": "/blob/main/public/video/soul-guardian-demo.mp4",
+          "path": "/prompt-security/clawsec/blob/main/skills/openclaw-audit-watchdog/SKILL.md",
+          "title": "/blob/main/skills/openclaw-audit-watchdog/SKILL.md",
           "count": 3,
           "uniques": 3
         },
         {
-          "path": "/prompt-security/clawsec/blob/main/skills/openclaw-audit-watchdog/SKILL.md",
-          "title": "/blob/main/skills/openclaw-audit-watchdog/SKILL.md",
+          "path": "/prompt-security/clawsec/releases/tag/nanoclaw-traffic-guardian-v0.0.2",
+          "title": "/releases/tag/nanoclaw-traffic-guardian-v0.0.2",
+          "count": 3,
+          "uniques": 3
+        },
+        {
+          "path": "/prompt-security/clawsec/wiki",
+          "title": "/wiki",
           "count": 3,
           "uniques": 3
         }
@@ -2174,8 +2184,8 @@
     }
   },
   "snapshot_counts": {
-    "referrers": 181,
-    "paths": 181,
-    "captures": 181
+    "referrers": 182,
+    "paths": 182,
+    "captures": 182
   }
 }
