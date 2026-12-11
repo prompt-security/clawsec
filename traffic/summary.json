@@ -1,9 +1,9 @@
 {
   "version": 1,
   "repository": "prompt-security/clawsec",
-  "generated_at": "2026-12-10T03:29:30.959Z",
+  "generated_at": "2026-12-11T03:29:18.697Z",
   "archive_started_at": "2026-06-11T05:30:48.094Z",
-  "updated_at": "2026-12-10T03:29:30.959Z",
+  "updated_at": "2026-12-11T03:29:18.697Z",
   "source": {
     "api": "GitHub REST repository traffic endpoints",
     "retention_limit": "GitHub exposes roughly the last 14 days; this archive keeps daily snapshots long term.",
@@ -13,26 +13,26 @@
     "views": {
       "last_14_days": {
         "days": 14,
-        "count": 289,
-        "sum_daily_uniques": 221,
+        "count": 265,
+        "sum_daily_uniques": 208,
         "unique_semantics": "sum_of_daily_uniques",
-        "first_date": "2026-11-27",
+        "first_date": "2026-11-28",
         "last_date": "2026-12-08"
       },
       "last_30_days": {
         "days": 30,
-        "count": 692,
-        "sum_daily_uniques": 500,
+        "count": 672,
+        "sum_daily_uniques": 481,
         "unique_semantics": "sum_of_daily_uniques",
-        "first_date": "2026-11-11",
+        "first_date": "2026-11-12",
         "last_date": "2026-12-08"
       },
       "last_90_days": {
         "days": 90,
-        "count": 2961,
-        "sum_daily_uniques": 1853,
+        "count": 2934,
+        "sum_daily_uniques": 1833,
         "unique_semantics": "sum_of_daily_uniques",
-        "first_date": "2026-09-12",
+        "first_date": "2026-09-13",
         "last_date": "2026-12-08"
       },
       "last_365_days": {
@@ -54,26 +54,26 @@
     "clones": {
       "last_14_days": {
         "days": 14,
-        "count": 3432,
-        "sum_daily_uniques": 1449,
+        "count": 3052,
+        "sum_daily_uniques": 1299,
         "unique_semantics": "sum_of_daily_uniques",
-        "first_date": "2026-11-27",
+        "first_date": "2026-11-28",
         "last_date": "2026-12-08"
       },
       "last_30_days": {
         "days": 30,
-        "count": 8554,
-        "sum_daily_uniques": 3268,
+        "count": 8329,
+        "sum_daily_uniques": 3186,
         "unique_semantics": "sum_of_daily_uniques",
-        "first_date": "2026-11-11",
+        "first_date": "2026-11-12",
         "last_date": "2026-12-08"
       },
       "last_90_days": {
         "days": 90,
-        "count": 22470,
-        "sum_daily_uniques": 8443,
+        "count": 22352,
+        "sum_daily_uniques": 8387,
         "unique_semantics": "sum_of_daily_uniques",
-        "first_date": "2026-09-12",
+        "first_date": "2026-09-13",
         "last_date": "2026-12-08"
       },
       "last_365_days": {
@@ -2071,8 +2071,8 @@
   },
   "latest_snapshots": {
     "referrers": {
-      "captured_at": "2026-12-10T03:29:30.959Z",
-      "date": "2026-12-10",
+      "captured_at": "2026-12-11T03:29:18.697Z",
+      "date": "2026-12-11",
       "entries": [
         {
           "referrer": "github.com",
@@ -2127,8 +2127,8 @@
       ]
     },
     "paths": {
-      "captured_at": "2026-12-10T03:29:30.959Z",
-      "date": "2026-12-10",
+      "captured_at": "2026-12-11T03:29:18.697Z",
+      "date": "2026-12-11",
       "entries": [
         {
           "path": "/prompt-security/clawsec",
@@ -2194,8 +2194,8 @@
     }
   },
   "snapshot_counts": {
-    "referrers": 183,
-    "paths": 183,
-    "captures": 183
+    "referrers": 184,
+    "paths": 184,
+    "captures": 184
   }
 }
