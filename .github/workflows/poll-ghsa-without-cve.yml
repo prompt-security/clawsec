@@ -112,12 +112,23 @@ jobs:
           cp "$FEED_SIG_PATH" "$SKILL_FEED_SIG_PATH"
           cp "$FEED_SIG_PATH" "$SUITE_FEED_SIG_PATH"
 
+      # The org blocks GITHUB_TOKEN from opening PRs, so a dedicated GitHub App opens them.
+      - name: Mint PR bot token
+        id: pr-bot
+        if: steps.changes.outputs.changed == 'true'
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.PR_BOT_CLIENT_ID }}
+          private-key: ${{ secrets.PR_BOT_PRIVATE_KEY }}
+          permission-pull-requests: write
+          permission-contents: write
+
       - name: Create Pull Request
         if: steps.changes.outputs.changed == 'true'
         id: create-pr
         uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
         with:
-          token: ${{ github.token }}
+          token: ${{ steps.pr-bot.outputs.token }}
           branch: automated/ghsa-without-cve-feed
           delete-branch: true
           title: 'chore: update provisional GHSA advisory feed'

@@ -922,11 +922,21 @@ jobs:
           git checkout -- .github/ 2>/dev/null || true
           git clean -fd .github/ 2>/dev/null || true
 
+      # The org blocks GITHUB_TOKEN from opening PRs, so a dedicated GitHub App opens them.
+      - name: Mint PR bot token
+        id: pr-bot
+        if: steps.feed_changes.outputs.changed == 'true'
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.PR_BOT_CLIENT_ID }}
+          private-key: ${{ secrets.PR_BOT_PRIVATE_KEY }}
+          permission-pull-requests: write
+
       - name: Upsert NVD advisory PR
         if: steps.feed_changes.outputs.changed == 'true'
         id: upsert-pr
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ steps.pr-bot.outputs.token }}
           STEPS_DATES_OUTPUTS_START_DATE: ${{ steps.dates.outputs.start_date }}
           STEPS_DATES_OUTPUTS_END_DATE: ${{ steps.dates.outputs.end_date }}
           STEPS_PROCESS_OUTPUTS_NVD_FILTERED_COUNT: ${{ steps.process.outputs.nvd_filtered_count }}
