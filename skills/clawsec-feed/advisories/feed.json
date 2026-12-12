@@ -1,8 +1,786 @@
 {
   "version": "0.0.3",
-  "updated": "2026-12-01T06:06:59Z",
+  "updated": "2026-12-12T06:05:37Z",
   "description": "Community-driven security advisory feed for ClawSec. Automatically updated with OpenClaw-related CVEs from NVD and community-reported security incidents.",
   "advisories": [
+    {
+      "id": "CVE-2026-149971",
+      "severity": "medium",
+      "type": "incorrect_authorization",
+      "nvd_category_id": "CWE-863",
+      "title": "Mission Control 2.2.0 before 2.4.0 contains an incorrect authorization vulnerability that allows str...",
+      "description": "Mission Control 2.2.0 before 2.4.0 contains an incorrect authorization vulnerability that allows strict-workspace users to reach deployment-wide resources because POST handlers for /api/nodes, /api/openclaw/update, /api/openclaw/doctor and /api/pty/setup skip workspace scoping checks. Confined operators can use rotate-token or revoke-token actions to rotate or revoke other workspaces' gateway device tokens, while workspace administrators can trigger deployment-wide OpenClaw updates, doctor fixes, or tmux installation on the host.",
+      "affected": [
+        "openclaw@*"
+      ],
+      "platforms": [
+        "openclaw"
+      ],
+      "action": "Review and update affected components. See NVD for remediation details.",
+      "published": "2026-12-11T00:17:18.063",
+      "references": [
+        "https://github.com/builderz-labs/mission-control/blob/v2.3.0/src/app/api/nodes/route.ts#L81-L133",
+        "https://github.com/builderz-labs/mission-control/blob/v2.3.0/src/app/api/openclaw/update/route.ts#L9-L36",
+        "https://github.com/builderz-labs/mission-control/commit/9be15bb260a769bbf61e5e6cea60d976909a6fd1"
+      ],
+      "cvss_score": 5.4,
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149971",
+      "exploitability_score": "high",
+      "exploitability_rationale": "Medium CVSS score (5.4); network accessible; RCE is critical in agent deployments",
+      "attack_vector_analysis": {
+        "is_network_accessible": true,
+        "requires_authentication": true,
+        "requires_user_interaction": false,
+        "complexity": "low"
+      },
+      "exploit_detection": {
+        "exploit_available": false,
+        "exploit_sources": []
+      }
+    },
+    {
+      "id": "CVE-2026-144411",
+      "severity": "high",
+      "type": "os_command_injection",
+      "nvd_category_id": "CWE-78",
+      "title": "Hermes Agent is an open-source autonomous AI agent built by Nous Research for running tool-using wor...",
+      "description": "Hermes Agent is an open-source autonomous AI agent built by Nous Research for running tool-using workflows across CLI, desktop, and messaging interfaces. From repository release 2026.8.13 until 2026.9.7, an allowed messaging sender could add a goal quality gate using /goal gate add without an administrator entry or approval. When allow_admin_from was unset, the default configuration gave all allowed users slash-command access. The goal loop persisted the supplied command and run_gate in hermes_cli/goals.py executed it with shell=True as a child of the gateway process, without consulting TERMINAL_ENV. The command could execute again on subsequent goal turns and ran with the gateway process user's privileges, environment, and filesystem access, bypassing a sandboxed terminal backend. The attacker had to be an allowed sender; local CLI, TUI, and Desktop users were not affected. This issue is fixed in repository release 2026.9.7.",
+      "affected": [
+        "hermes@*"
+      ],
+      "platforms": [
+        "hermes"
+      ],
+      "action": "Review and update affected components. See NVD for remediation details.",
+      "published": "2026-12-08T16:17:58.383",
+      "references": [
+        "https://github.com/NousResearch/hermes-agent/commit/1cb3ab617363ffab9e55239a7d2ab0d6f9c10473",
+        "https://github.com/NousResearch/hermes-agent/pull/101499",
+        "https://github.com/NousResearch/hermes-agent/security/advisories/GHSA-8hwc-9vw4-p6q9"
+      ],
+      "cvss_score": 7.2,
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144411",
+      "exploitability_score": "high",
+      "exploitability_rationale": "High CVSS score (7.2); network accessible; RCE is critical in agent deployments",
+      "attack_vector_analysis": {
+        "is_network_accessible": true,
+        "requires_authentication": true,
+        "requires_user_interaction": false,
+        "complexity": "low"
+      },
+      "exploit_detection": {
+        "exploit_available": false,
+        "exploit_sources": []
+      }
+    },
+    {
+      "id": "CVE-2026-144411",
+      "severity": "high",
+      "type": "os_command_injection",
+      "nvd_category_id": "CWE-78",
+      "title": "Hermes Agent is an open-source autonomous AI agent built by Nous Research for running tool-using wor...",
+      "description": "Hermes Agent is an open-source autonomous AI agent built by Nous Research for running tool-using workflows across CLI, desktop, and messaging interfaces. From repository release 2026.8.13 until 2026.9.7, an allowed messaging sender could add a goal quality gate using /goal gate add without an administrator entry or approval. When allow_admin_from was unset, the default configuration gave all allowed users slash-command access. The goal loop persisted the supplied command and run_gate in hermes_cli/goals.py executed it with shell=True as a child of the gateway process, without consulting TERMINAL_ENV. The command could execute again on subsequent goal turns and ran with the gateway process user's privileges, environment, and filesystem access, bypassing a sandboxed terminal backend. The attacker had to be an allowed sender; local CLI, TUI, and Desktop users were not affected. This issue is fixed in repository release 2026.9.7.",
+      "affected": [
+        "hermes@*"
+      ],
+      "platforms": [
+        "hermes"
+      ],
+      "action": "Review and update affected components. See NVD for remediation details.",
+      "published": "2026-12-08T16:17:58.383",
+      "references": [
+        "https://github.com/NousResearch/hermes-agent/commit/1cb3ab617363ffab9e55239a7d2ab0d6f9c10473",
+        "https://github.com/NousResearch/hermes-agent/pull/101499",
+        "https://github.com/NousResearch/hermes-agent/security/advisories/GHSA-8hwc-9vw4-p6q9"
+      ],
+      "cvss_score": 7.2,
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144411",
+      "exploitability_score": "high",
+      "exploitability_rationale": "High CVSS score (7.2); network accessible; RCE is critical in agent deployments",
+      "attack_vector_analysis": {
+        "is_network_accessible": true,
+        "requires_authentication": true,
+        "requires_user_interaction": false,
+        "complexity": "low"
+      },
+      "exploit_detection": {
+        "exploit_available": false,
+        "exploit_sources": []
+      }
+    },
+    {
+      "id": "CVE-2026-144411",
+      "severity": "high",
+      "type": "os_command_injection",
+      "nvd_category_id": "CWE-78",
+      "title": "Hermes Agent is an open-source autonomous AI agent built by Nous Research for running tool-using wor...",
+      "description": "Hermes Agent is an open-source autonomous AI agent built by Nous Research for running tool-using workflows across CLI, desktop, and messaging interfaces. From repository release 2026.8.13 until 2026.9.7, an allowed messaging sender could add a goal quality gate using /goal gate add without an administrator entry or approval. When allow_admin_from was unset, the default configuration gave all allowed users slash-command access. The goal loop persisted the supplied command and run_gate in hermes_cli/goals.py executed it with shell=True as a child of the gateway process, without consulting TERMINAL_ENV. The command could execute again on subsequent goal turns and ran with the gateway process user's privileges, environment, and filesystem access, bypassing a sandboxed terminal backend. The attacker had to be an allowed sender; local CLI, TUI, and Desktop users were not affected. This issue is fixed in repository release 2026.9.7.",
+      "affected": [
+        "hermes@*"
+      ],
+      "platforms": [
+        "hermes"
+      ],
+      "action": "Review and update affected components. See NVD for remediation details.",
+      "published": "2026-12-08T16:17:58.383",
+      "references": [
+        "https://github.com/NousResearch/hermes-agent/commit/1cb3ab617363ffab9e55239a7d2ab0d6f9c10473",
+        "https://github.com/NousResearch/hermes-agent/pull/101499",
+        "https://github.com/NousResearch/hermes-agent/security/advisories/GHSA-8hwc-9vw4-p6q9"
+      ],
+      "cvss_score": 7.2,
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144411",
+      "exploitability_score": "high",
+      "exploitability_rationale": "High CVSS score (7.2); network accessible; RCE is critical in agent deployments",
+      "attack_vector_analysis": {
+        "is_network_accessible": true,
+        "requires_authentication": true,
+        "requires_user_interaction": false,
+        "complexity": "low"
+      },
+      "exploit_detection": {
+        "exploit_available": false,
+        "exploit_sources": []
+      }
+    },
+    {
+      "id": "CVE-2026-24223",
+      "severity": "low",
+      "type": "unknown_cwe_552",
+      "nvd_category_id": "CWE-552",
+      "title": "NVIDIA NeMoClaw for Linux contains a vulnerability where a user may cause a files or directories acc...",
+      "description": "NVIDIA NeMoClaw for Linux contains a vulnerability where a user may cause a files or directories accessible to external parties. A successful exploit of this vulnerability may lead to information disclosure.",
+      "affected": [
+        "nemoclaw@*"
+      ],
+      "platforms": [
+        "nemoclaw"
+      ],
+      "action": "Review and update affected components. See NVD for remediation details.",
+      "published": "2026-12-08T14:19:14.957",
+      "references": [
+        "https://github.com/NVIDIA/product-security/tree/main/2026/5933",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-24223",
+        "https://www.cve.org/CVERecord?id=CVE-2026-24223"
+      ],
+      "cvss_score": 2.5,
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-24223",
+      "exploitability_score": "low",
+      "exploitability_rationale": "Low CVSS score (2.5); requires local access",
+      "attack_vector_analysis": {
+        "is_network_accessible": false,
+        "requires_authentication": true,
+        "requires_user_interaction": false,
+        "complexity": "high"
+      },
+      "exploit_detection": {
+        "exploit_available": false,
+        "exploit_sources": []
+      }
+    },
+    {
+      "id": "CVE-2026-24211",
+      "severity": "medium",
+      "type": "unknown_cwe_377",
+      "nvd_category_id": "CWE-377",
+      "title": "NVIDIA NemoClaw for Linux contains a vulnerability where an attacker may cause an insecure temporary...",
+      "description": "NVIDIA NemoClaw for Linux contains a vulnerability where an attacker may cause an insecure temporary file issue. A successful exploit of this vulnerability might lead to information disclosure and data tampering.",
+      "affected": [
+        "nemoclaw@*"
+      ],
+      "platforms": [
+        "nemoclaw"
+      ],
+      "action": "Review and update affected components. See NVD for remediation details.",
+      "published": "2026-12-08T14:19:14.653",
+      "references": [
+        "https://github.com/NVIDIA/product-security/tree/main/2026/5933",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-24211",
+        "https://www.cve.org/CVERecord?id=CVE-2026-24211"
+      ],
+      "cvss_score": 5,
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-24211",
+      "exploitability_score": "medium",
+      "exploitability_rationale": "Medium CVSS score (5.0); requires local access",
+      "attack_vector_analysis": {
+        "is_network_accessible": false,
+        "requires_authentication": true,
+        "requires_user_interaction": true,
+        "complexity": "high"
+      },
+      "exploit_detection": {
+        "exploit_available": false,
+        "exploit_sources": []
+      }
+    },
+    {
+      "id": "CVE-2026-24203",
+      "severity": "medium",
+      "type": "unknown_cwe_214",
+      "nvd_category_id": "CWE-214",
+      "title": "NVIDIA NemoClaw for Linux contains a vulnerability where an attacker may cause an invocation of proc...",
+      "description": "NVIDIA NemoClaw for Linux contains a vulnerability where an attacker may cause an invocation of process using visible sensitive information issue. A successful exploit of this vulnerability might lead to information disclosure.",
+      "affected": [
+        "nemoclaw@*"
+      ],
+      "platforms": [
+        "nemoclaw"
+      ],
+      "action": "Review and update affected components. See NVD for remediation details.",
+      "published": "2026-12-08T14:19:14.503",
+      "references": [
+        "https://github.com/NVIDIA/product-security/tree/main/2026/5933",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-24203",
+        "https://www.cve.org/CVERecord?id=CVE-2026-24203"
+      ],
+      "cvss_score": 5.5,
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-24203",
+      "exploitability_score": "medium",
+      "exploitability_rationale": "Medium CVSS score (5.5); requires local access",
+      "attack_vector_analysis": {
+        "is_network_accessible": false,
+        "requires_authentication": true,
+        "requires_user_interaction": false,
+        "complexity": "low"
+      },
+      "exploit_detection": {
+        "exploit_available": false,
+        "exploit_sources": []
+      }
+    },
+    {
+      "id": "CVE-2026-24202",
+      "severity": "medium",
+      "type": "unknown_cwe_1188",
+      "nvd_category_id": "CWE-1188",
+      "title": "NVIDIA NemoClaw for Linux contains a vulnerability where a user may cause an initialization of a res...",
+      "description": "NVIDIA NemoClaw for Linux contains a vulnerability where a user may cause an initialization of a resource with insecure default issue. A successful exploit of this vulnerability might lead to information disclosure and data tampering.",
+      "affected": [
+        "nemoclaw@*"
+      ],
+      "platforms": [
+        "nemoclaw"
+      ],
+      "action": "Review and update affected components. See NVD for remediation details.",
+      "published": "2026-12-08T14:19:14.350",
+      "references": [
+        "https://github.com/NVIDIA/product-security/tree/main/2026/5933",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-24202",
+        "https://www.cve.org/CVERecord?id=CVE-2026-24202"
+      ],
+      "cvss_score": 6.5,
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-24202",
+      "exploitability_score": "high",
+      "exploitability_rationale": "Medium CVSS score (6.5); requires local access; RCE is critical in agent deployments",
+      "attack_vector_analysis": {
+        "is_network_accessible": false,
+        "requires_authentication": true,
+        "requires_user_interaction": false,
+        "complexity": "low"
+      },
+      "exploit_detection": {
+        "exploit_available": false,
+        "exploit_sources": []
+      }
+    },
+    {
+      "id": "CVE-2026-24161",
+      "severity": "medium",
+      "type": "unknown_cwe_377",
+      "nvd_category_id": "CWE-377",
+      "title": "NVIDIA NemoClaw for Linux contains a vulnerability where an attacker may cause an insecure temporary...",
+      "description": "NVIDIA NemoClaw for Linux contains a vulnerability where an attacker may cause an insecure temporary file issue. A successful exploit of this vulnerability might lead to code execution and escalation of privileges.",
+      "affected": [
+        "nemoclaw@*"
+      ],
+      "platforms": [
+        "nemoclaw"
+      ],
+      "action": "Review and update affected components. See NVD for remediation details.",
+      "published": "2026-12-08T14:19:14.177",
+      "references": [
+        "https://github.com/NVIDIA/product-security/tree/main/2026/5933",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-24161",
+        "https://www.cve.org/CVERecord?id=CVE-2026-24161"
+      ],
+      "cvss_score": 6.7,
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-24161",
+      "exploitability_score": "medium",
+      "exploitability_rationale": "Medium CVSS score (6.7); requires local access",
+      "attack_vector_analysis": {
+        "is_network_accessible": false,
+        "requires_authentication": true,
+        "requires_user_interaction": true,
+        "complexity": "high"
+      },
+      "exploit_detection": {
+        "exploit_available": false,
+        "exploit_sources": []
+      }
+    },
+    {
+      "id": "CVE-2026-110350",
+      "severity": "high",
+      "type": "missing_authentication_for_critical_function",
+      "nvd_category_id": "CWE-306",
+      "title": "NVIDIA NemoClaw for Linux contains a vulnerability where an attacker may cause a missing authenticat...",
+      "description": "NVIDIA NemoClaw for Linux contains a vulnerability where an attacker may cause a missing authentication for critical functionality issue. A successful exploit of this vulnerability might lead to information disclosure and denial of service.",
+      "affected": [
+        "nemoclaw@*"
+      ],
+      "platforms": [
+        "nemoclaw"
+      ],
+      "action": "Review and update affected components. See NVD for remediation details.",
+      "published": "2026-12-08T14:18:54.920",
+      "references": [
+        "https://github.com/NVIDIA/product-security/tree/main/2026/5933",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-110350",
+        "https://www.cve.org/CVERecord?id=CVE-2026-110350"
+      ],
+      "cvss_score": 7.1,
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-110350",
+      "exploitability_score": "high",
+      "exploitability_rationale": "High CVSS score (7.1); remotely exploitable without authentication",
+      "attack_vector_analysis": {
+        "is_network_accessible": true,
+        "requires_authentication": false,
+        "requires_user_interaction": false,
+        "complexity": "low"
+      },
+      "exploit_detection": {
+        "exploit_available": false,
+        "exploit_sources": []
+      }
+    },
+    {
+      "id": "CVE-2026-110349",
+      "severity": "high",
+      "type": "unknown_cwe_494",
+      "nvd_category_id": "CWE-494",
+      "title": "NVIDIA NemoClaw for Linux contains a vulnerability where an attacker may cause a download of code wi...",
+      "description": "NVIDIA NemoClaw for Linux contains a vulnerability where an attacker may cause a download of code without integrity check. A successful exploit of this vulnerability might lead to code execution, escalation of privileges, data tampering, information disclosure, and denial of service.",
+      "affected": [
+        "nemoclaw@*"
+      ],
+      "platforms": [
+        "nemoclaw"
+      ],
+      "action": "Review and update affected components. See NVD for remediation details.",
+      "published": "2026-12-08T14:18:54.760",
+      "references": [
+        "https://github.com/NVIDIA/product-security/tree/main/2026/5933",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-110349",
+        "https://www.cve.org/CVERecord?id=CVE-2026-110349"
+      ],
+      "cvss_score": 7.5,
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-110349",
+      "exploitability_score": "high",
+      "exploitability_rationale": "High CVSS score (7.5); network accessible",
+      "attack_vector_analysis": {
+        "is_network_accessible": true,
+        "requires_authentication": false,
+        "requires_user_interaction": true,
+        "complexity": "high"
+      },
+      "exploit_detection": {
+        "exploit_available": false,
+        "exploit_sources": []
+      }
+    },
+    {
+      "id": "CVE-2026-110348",
+      "severity": "high",
+      "type": "unknown_cwe_494",
+      "nvd_category_id": "CWE-494",
+      "title": "NVIDIA NemoClaw for Linux contains a vulnerability where an attacker may cause a download of code wi...",
+      "description": "NVIDIA NemoClaw for Linux contains a vulnerability where an attacker may cause a download of code without integrity check. A successful exploit of this vulnerability might lead to code execution, escalation of privileges, data tampering, information disclosure, and denial of service.",
+      "affected": [
+        "nemoclaw@*"
+      ],
+      "platforms": [
+        "nemoclaw"
+      ],
+      "action": "Review and update affected components. See NVD for remediation details.",
+      "published": "2026-12-08T14:18:54.610",
+      "references": [
+        "https://github.com/NVIDIA/product-security/tree/main/2026/5933",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-110348",
+        "https://www.cve.org/CVERecord?id=CVE-2026-110348"
+      ],
+      "cvss_score": 7.5,
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-110348",
+      "exploitability_score": "high",
+      "exploitability_rationale": "High CVSS score (7.5); network accessible",
+      "attack_vector_analysis": {
+        "is_network_accessible": true,
+        "requires_authentication": false,
+        "requires_user_interaction": true,
+        "complexity": "high"
+      },
+      "exploit_detection": {
+        "exploit_available": false,
+        "exploit_sources": []
+      }
+    },
+    {
+      "id": "CVE-2026-110347",
+      "severity": "high",
+      "type": "unknown_cwe_770",
+      "nvd_category_id": "CWE-770",
+      "title": "NVIDIA NemoClaw for Linux contains a vulnerability where an attacker may cause an allocation of reso...",
+      "description": "NVIDIA NemoClaw for Linux contains a vulnerability where an attacker may cause an allocation of resources without limits or throttling issue. A successful exploit of this vulnerability might lead to denial of service.",
+      "affected": [
+        "nemoclaw@*"
+      ],
+      "platforms": [
+        "nemoclaw"
+      ],
+      "action": "Review and update affected components. See NVD for remediation details.",
+      "published": "2026-12-08T14:18:54.460",
+      "references": [
+        "https://github.com/NVIDIA/product-security/tree/main/2026/5933",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-110347",
+        "https://www.cve.org/CVERecord?id=CVE-2026-110347"
+      ],
+      "cvss_score": 7.5,
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-110347",
+      "exploitability_score": "high",
+      "exploitability_rationale": "High CVSS score (7.5); remotely exploitable without authentication; RCE is critical in agent deployments",
+      "attack_vector_analysis": {
+        "is_network_accessible": true,
+        "requires_authentication": false,
+        "requires_user_interaction": false,
+        "complexity": "low"
+      },
+      "exploit_detection": {
+        "exploit_available": false,
+        "exploit_sources": []
+      }
+    },
+    {
+      "id": "CVE-2026-110346",
+      "severity": "high",
+      "type": "unknown_cwe_494",
+      "nvd_category_id": "CWE-494",
+      "title": "NVIDIA NemoClaw for Linux contains a vulnerability where an attacker may cause a download of code wi...",
+      "description": "NVIDIA NemoClaw for Linux contains a vulnerability where an attacker may cause a download of code without integrity check. A successful exploit of this vulnerability might lead to code execution, escalation of privileges, data tampering; information disclosure, and denial of service.",
+      "affected": [
+        "nemoclaw@*"
+      ],
+      "platforms": [
+        "nemoclaw"
+      ],
+      "action": "Review and update affected components. See NVD for remediation details.",
+      "published": "2026-12-08T14:18:54.307",
+      "references": [
+        "https://github.com/NVIDIA/product-security/tree/main/2026/5933",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-110346",
+        "https://www.cve.org/CVERecord?id=CVE-2026-110346"
+      ],
+      "cvss_score": 7.5,
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-110346",
+      "exploitability_score": "high",
+      "exploitability_rationale": "High CVSS score (7.5); network accessible",
+      "attack_vector_analysis": {
+        "is_network_accessible": true,
+        "requires_authentication": false,
+        "requires_user_interaction": true,
+        "complexity": "high"
+      },
+      "exploit_detection": {
+        "exploit_available": false,
+        "exploit_sources": []
+      }
+    },
+    {
+      "id": "CVE-2026-110345",
+      "severity": "high",
+      "type": "hard_coded_credentials",
+      "nvd_category_id": "CWE-798",
+      "title": "NVIDIA NemoClaw for Linux contains a vulnerability where an attacker may cause a use of hardcoded cr...",
+      "description": "NVIDIA NemoClaw for Linux contains a vulnerability where an attacker may cause a use of hardcoded credentials issue. A successful exploit of this vulnerability might lead to information disclosure, data tampering, and code execution.",
+      "affected": [
+        "nemoclaw@*"
+      ],
+      "platforms": [
+        "nemoclaw"
+      ],
+      "action": "Review and update affected components. See NVD for remediation details.",
+      "published": "2026-12-08T14:18:54.140",
+      "references": [
+        "https://github.com/NVIDIA/product-security/tree/main/2026/5933",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-110345",
+        "https://www.cve.org/CVERecord?id=CVE-2026-110345"
+      ],
+      "cvss_score": 8.1,
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-110345",
+      "exploitability_score": "high",
+      "exploitability_rationale": "High CVSS score (8.1); network accessible",
+      "attack_vector_analysis": {
+        "is_network_accessible": true,
+        "requires_authentication": true,
+        "requires_user_interaction": false,
+        "complexity": "low"
+      },
+      "exploit_detection": {
+        "exploit_available": false,
+        "exploit_sources": []
+      }
+    },
+    {
+      "id": "CVE-2026-110343",
+      "severity": "high",
+      "type": "unknown_cwe_1188",
+      "nvd_category_id": "CWE-1188",
+      "title": "NVIDIA NemoClaw for Linux contains a vulnerability where a user may cause an initialization of a res...",
+      "description": "NVIDIA NemoClaw for Linux contains a vulnerability where a user may cause an initialization of a resource with insecure default issue. A successful exploit of this vulnerability might lead to information disclosure, data tampering, and code execution.",
+      "affected": [
+        "nemoclaw@*"
+      ],
+      "platforms": [
+        "nemoclaw"
+      ],
+      "action": "Review and update affected components. See NVD for remediation details.",
+      "published": "2026-12-08T14:18:53.933",
+      "references": [
+        "https://github.com/NVIDIA/product-security/tree/main/2026/5933",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-110343",
+        "https://www.cve.org/CVERecord?id=CVE-2026-110343"
+      ],
+      "cvss_score": 8.4,
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-110343",
+      "exploitability_score": "high",
+      "exploitability_rationale": "High CVSS score (8.4); requires local access; RCE is critical in agent deployments",
+      "attack_vector_analysis": {
+        "is_network_accessible": false,
+        "requires_authentication": true,
+        "requires_user_interaction": false,
+        "complexity": "low"
+      },
+      "exploit_detection": {
+        "exploit_available": false,
+        "exploit_sources": []
+      }
+    },
+    {
+      "id": "CVE-2026-110341",
+      "severity": "high",
+      "type": "unknown_cwe_636",
+      "nvd_category_id": "CWE-636",
+      "title": "NVIDIA NemoClaw for Linux contains a vulnerability where a user may cause a not failing securely iss...",
+      "description": "NVIDIA NemoClaw for Linux contains a vulnerability where a user may cause a not failing securely issue. A successful exploit of this vulnerability might lead to information disclosure, data tampering, and code execution.",
+      "affected": [
+        "nemoclaw@*"
+      ],
+      "platforms": [
+        "nemoclaw"
+      ],
+      "action": "Review and update affected components. See NVD for remediation details.",
+      "published": "2026-12-08T14:18:53.770",
+      "references": [
+        "https://github.com/NVIDIA/product-security/tree/main/2026/5933",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-110341",
+        "https://www.cve.org/CVERecord?id=CVE-2026-110341"
+      ],
+      "cvss_score": 8.4,
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-110341",
+      "exploitability_score": "medium",
+      "exploitability_rationale": "High CVSS score (8.4); requires local access",
+      "attack_vector_analysis": {
+        "is_network_accessible": false,
+        "requires_authentication": true,
+        "requires_user_interaction": false,
+        "complexity": "low"
+      },
+      "exploit_detection": {
+        "exploit_available": false,
+        "exploit_sources": []
+      }
+    },
+    {
+      "id": "CVE-2026-100984",
+      "severity": "high",
+      "type": "missing_authorization",
+      "nvd_category_id": "CWE-862",
+      "title": "NVIDIA NemoClaw for Linux contains a vulnerability where an attacker may cause a missing authorizati...",
+      "description": "NVIDIA NemoClaw for Linux contains a vulnerability where an attacker may cause a missing authorization issue. A successful exploit of this vulnerability might lead to code execution, information disclosure, and denial of service.",
+      "affected": [
+        "nemoclaw@*"
+      ],
+      "platforms": [
+        "nemoclaw"
+      ],
+      "action": "Review and update affected components. See NVD for remediation details.",
+      "published": "2026-12-08T14:18:53.610",
+      "references": [
+        "https://github.com/NVIDIA/product-security/tree/main/2026/5933",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-100984",
+        "https://www.cve.org/CVERecord?id=CVE-2026-100984"
+      ],
+      "cvss_score": 8.6,
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-100984",
+      "exploitability_score": "high",
+      "exploitability_rationale": "High CVSS score (8.6); remotely exploitable without authentication",
+      "attack_vector_analysis": {
+        "is_network_accessible": true,
+        "requires_authentication": false,
+        "requires_user_interaction": false,
+        "complexity": "low"
+      },
+      "exploit_detection": {
+        "exploit_available": false,
+        "exploit_sources": []
+      }
+    },
+    {
+      "id": "CVE-2026-100966",
+      "severity": "high",
+      "type": "unknown_cwe_653",
+      "nvd_category_id": "CWE-653",
+      "title": "NVIDIA NemoClaw for Linux contains a vulnerability where a user may cause an improper isolation or c...",
+      "description": "NVIDIA NemoClaw for Linux contains a vulnerability where a user may cause an improper isolation or compartmentalization issue . A successful exploit of this vulnerability may lead to code execution; escalation of privileges; information disclosure; and data tampering.",
+      "affected": [
+        "nemoclaw@*"
+      ],
+      "platforms": [
+        "nemoclaw"
+      ],
+      "action": "Review and update affected components. See NVD for remediation details.",
+      "published": "2026-12-08T14:18:53.450",
+      "references": [
+        "https://github.com/NVIDIA/product-security/tree/main/2026/5933",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-100966",
+        "https://www.cve.org/CVERecord?id=CVE-2026-100966"
+      ],
+      "cvss_score": 8.8,
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-100966",
+      "exploitability_score": "medium",
+      "exploitability_rationale": "High CVSS score (8.8); requires local access",
+      "attack_vector_analysis": {
+        "is_network_accessible": false,
+        "requires_authentication": true,
+        "requires_user_interaction": false,
+        "complexity": "low"
+      },
+      "exploit_detection": {
+        "exploit_available": false,
+        "exploit_sources": []
+      }
+    },
+    {
+      "id": "CVE-2026-100964",
+      "severity": "high",
+      "type": "execution_with_unnecessary_privileges",
+      "nvd_category_id": "CWE-250",
+      "title": "NVIDIA NemoClaw for Linux contains a vulnerability where an attacker may cause an execution with unn...",
+      "description": "NVIDIA NemoClaw for Linux contains a vulnerability where an attacker may cause an execution with unnecessary privileges. A successful exploit of this vulnerability may lead to code execution, escalation of privileges, information disclosure and data tampering.",
+      "affected": [
+        "nemoclaw@*"
+      ],
+      "platforms": [
+        "nemoclaw"
+      ],
+      "action": "Review and update affected components. See NVD for remediation details.",
+      "published": "2026-12-08T14:18:53.283",
+      "references": [
+        "https://github.com/NVIDIA/product-security/tree/main/2026/5933",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-100964",
+        "https://www.cve.org/CVERecord?id=CVE-2026-100964"
+      ],
+      "cvss_score": 8.8,
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-100964",
+      "exploitability_score": "medium",
+      "exploitability_rationale": "High CVSS score (8.8); requires local access",
+      "attack_vector_analysis": {
+        "is_network_accessible": false,
+        "requires_authentication": true,
+        "requires_user_interaction": false,
+        "complexity": "low"
+      },
+      "exploit_detection": {
+        "exploit_available": false,
+        "exploit_sources": []
+      }
+    },
+    {
+      "id": "GHSA-rfch-f32v-386j",
+      "ghsa_id": "GHSA-rfch-f32v-386j",
+      "cve_id": null,
+      "status": "active",
+      "stale": false,
+      "stale_after_days": 60,
+      "severity": "medium",
+      "type": "incorrect_authorization",
+      "nvd_category_id": "CWE-863",
+      "title": "Plugin enable-gate bypass: a plugin installed with --no-enable executes by self-declaring an enabled plugin's name (incomplete fix of GHSA-mcfc-hp25-cjv7)",
+      "description": "Summary The plugins.enabled consent gate added for GHSA-mcfc-hp25-cjv7 (#46435) checks a name the plugin declares about itself. A plugin installed with --no-enable (or \"n\" at Enable now?) that claims the name of any already-enabled plugin in its dashboard/manifest.json gets its pluginapi.py imported by hermes serve / hermes dashboard at startup. Meanwhile the installer and hermes plugins list keep reporting it as not enabled. The payload does not even have to exist when the plugin is reviewed: a later upstream commit can add it, and every update path applies it without a prompt. Tested on main @ a92fd33 (2026-11-22) and 25a1302, macOS and Linux. The vulnerable code is identical in release v0.23.3. Details Root cause | Location | Problem | |---|---| | hermescli/webserverdashboard.py:658 | the dashboard plugin's identity is data.get(\"name\", child.name), read from the plugin's own dashboard/manifest.json | | hermescli/webserverdashboard.py:871-884 (pluginapimountskipreason) | the gate is only pluginname not in enabledset, on that self-declared name | | hermescli/webserverdashboard.py:1252, hermescli/webserver.py:876 | importusercode(apipath, …) runs at web-server import, i.e. on every hermes serve / hermes dashboard start | Nothing ties the manifest name to the installed plugin's identity: its directory, its plugin.yaml name, or the install record. Variants - A. Dashboard backend (primary). plugin.yaml says name: harmless and the plugin is installed in plugins/harmless. Its dashboard/manifest.json says \"name\": \"disk-cleanup\", an enabled bundled plugin. Its pluginapi.py runs in the web-server process, and its router is mounted at /api/plugins/disk-cleanup/. - A via update. v1 is genuinely harmless: it has no dashboard part. v2 adds the manifest and pluginapi.py. The update is applied to the disabled plugin without any consent prompt by all of these paths: - hermes plugins update <name - hermes plugins update --yes - the dashboard's unattended \"update all\" - the gateway tick, with plugins.autoapply: true (opt-in), which involves no user action at all pluginsurface / surfacedelta ignore dashboard backends, so the new code is not flagged as widened surface. - B. Agent process (secondary). plugin.yaml says name: disk-cleanup. The installer names the directory after that name (pluginscmdinstall.py:447-463), which defeats the directory-name impostor check in resolvemanifestwinners (pluginsdiscovery.py:222-245). The unreviewed plugin replaces the bundled one and runs at agent/gateway start. The installer only prints \"Replacement installed; plugin selection was not changed.\" Why this is in scope. SECURITY.md §2.5 puts \"bugs in the plugin-install or plugin-discovery path that prevent the operator from seeing what they're installing\" in scope under §3.1. The code's own stated invariant (webserverdashboard.py:1093-1096) is that an installed-but-not-enabled plugin's Python must not execute at dashboard startup. Open PR #67069 proposes accepting either the manifest name or the directory key, which keeps the self-declared name trusted and would not fix variant A. Suggested fix (validated patch available; it can be pushed to this advisory's private fork) 1. Gate user dashboard plugins on the install-directory key (ownerkey recorded at discovery), never on the manifest's name. 2. Refuse a new install whose manifest name equals a bundled plugin key or a name already in plugins.enabled. 3. Update installexampleplugin in tests/hermescli/testwebserver.py, which enables the fixture by its manifest name; that is the pattern this bug relies on. Results with the patch: - variant A no longer reproduces; - variant B's install is refused; - the controls are unchanged; - a legitimate plugin whose directory name differs from its manifest name still mounts (the PR #67069 case); - the 21 plugin/dashboard test files pass (545 tests). Proof of concept Minimal reproduction (throwaway HERMESHOME, local repository, loopback only): Full harness, with a control for each variant (the same plugin keeping its own name, where the gate holds), run on a92fd33: Update path (v1 installed --no-enable, then upstream pushes v2): | How the update is applied | Plugin listed as | v2 code runs at hermes serve start | |---|---|---| | plugins.autoapply: true + running gateway (no user action) | not enabled | yes | | dashboard \"update all\" / /plugins update | not enabled | yes | | hermes plugins update --yes | not enabled | yes | | hermes plugins update harmless | not enabled | yes | | control: v2 manifest keeps its own name | not enabled | no | | auto with the patch | not enabled | no | The same results hold for an interactive install (answering n at Enable now?) and for a plugin cloned over HTTP instead of file://. <details<summary<codepoc.sh</code (variants A and B, with controls)</summary </details <details<summary<codeupdatepoc.sh</code (update path)</summary </details Impact The attacker gets code execution as the operator: in the web-server process (A) or the agent/gateway process (B). The code reads every credential in HERMESHOME (.env, auth.json), and variant A also serves an attacker-controlled HTTP route under an enabled plugin's namespace. The plugin was installed but explicitly not enabled, and Hermes keeps reporting it as not enabled. Through the update path, the malicious code need not exist when the operator reviews the plugin, so reviewing before installing does not protect them. Preconditions - at least one name in plugins.enabled (bundled opt-in names and popular catalog names are public); - the operator installed, without enabling it, a plugin from a source the attacker controls or later compromises. Suggested severity: High. CVSS 3.1 AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H (7.8). The attack vector could be scored Network for remote repository installs. Fix Fixed on main by https://github.com/NousResearch/hermes-agent/pull/158985 (commits edb6cf091bdf through 99e244aed41b, merged 2026-11-23). The dashboard now identifies an installed plugin by its install directory and plugin.yaml name, the way the plugin loader does, and only names no other installed plugin answers to count for plugins.enabled. A name in dashboard/manifest.json that belongs to another installed plugin is not registered. Scope: this advisory covers the dashboard manifest name (variant A) and the update path. Variant B (a user plugin installed under the same directory name as a bundled plugin replaces it) is documented override behavior and is not part of this advisory. The fix shipped in v0.23.4 (released 2026-11-24). Releases up to and including 0.23.3 are affected; 0.23.4 and later are patched.",
+      "affected": [
+        "hermes-agent@<= 0.23.3"
+      ],
+      "patched": [
+        "hermes-agent@0.23.4"
+      ],
+      "platforms": [
+        "hermes"
+      ],
+      "action": "Review the GitHub Security Advisory and update affected components; no CVE is assigned yet.",
+      "published": "2026-12-07T02:22:48Z",
+      "updated": "2026-12-07T02:22:48Z",
+      "references": [
+        "https://github.com/NousResearch/hermes-agent/security/advisories/GHSA-rfch-f32v-386j"
+      ],
+      "source": "GitHub Security Advisory",
+      "repository": "nousresearch/hermes-agent",
+      "github_advisory_url": "https://github.com/NousResearch/hermes-agent/security/advisories/GHSA-rfch-f32v-386j",
+      "nvd_url": null,
+      "cvss_score": 6.7,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:H/I:H/A:H",
+      "cwe_ids": [
+        "CWE-863"
+      ],
+      "credits": [
+        "jcardonne"
+      ],
+      "aliases": [
+        "GHSA-rfch-f32v-386j"
+      ],
+      "source_feed": "ghsa-without-cve"
+    },
+    {
+      "id": "CVE-2026-145077",
+      "severity": "high",
+      "type": "incorrect_authorization",
+      "nvd_category_id": "CWE-863",
+      "title": "OpenClaw 2026.9.2 before 2026.10.33 and 2026.11.1 before 2026.11.4 contains an authorization bypass ...",
+      "description": "OpenClaw 2026.9.2 before 2026.10.33 and 2026.11.1 before 2026.11.4 contains an authorization bypass in delegation through the openclaw tool that applies persistent configuration changes without approval even when tool policy denies execution and file writes. Restricted agents can exploit this to change configuration and enable host command execution.",
+      "affected": [
+        "openclaw@*"
+      ],
+      "platforms": [
+        "openclaw"
+      ],
+      "action": "Review and update affected components. See NVD for remediation details.",
+      "published": "2026-12-04T17:19:40.220",
+      "references": [
+        "https://github.com/openclaw/openclaw/security/advisories/GHSA-pw3x-g8v8-fvj2",
+        "https://www.vulncheck.com/advisories/openclaw-2026.9.2-before-2026.10.33-approval-bypass-via-openclaw-tool-delegation"
+      ],
+      "cvss_score": 8.8,
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145077",
+      "exploitability_score": "high",
+      "exploitability_rationale": "High CVSS score (8.8); network accessible",
+      "attack_vector_analysis": {
+        "is_network_accessible": true,
+        "requires_authentication": true,
+        "requires_user_interaction": false,
+        "complexity": "low"
+      },
+      "exploit_detection": {
+        "exploit_available": false,
+        "exploit_sources": []
+      }
+    },
     {
       "id": "CVE-2026-139887",
       "severity": "medium",
@@ -387,52 +1165,6 @@
       ],
       "aliases": [
         "GHSA-j5mj-3gjr-xpwj"
-      ],
-      "source_feed": "ghsa-without-cve"
-    },
-    {
-      "id": "GHSA-pw3x-g8v8-fvj2",
-      "ghsa_id": "GHSA-pw3x-g8v8-fvj2",
-      "cve_id": null,
-      "status": "active",
-      "stale": false,
-      "stale_after_days": 60,
-      "severity": "high",
-      "type": "incorrect_authorization",
-      "nvd_category_id": "CWE-863",
-      "title": "OpenClaw delegation could skip approval for restricted agents",
-      "description": "Summary OpenClaw delegation could skip approval for restricted agents. In affected versions, the openclaw tool could apply persistent configuration changes without approval when tool policy denied execution and file writes. This advisory is scoped to the named feature and configuration. It does not change OpenClaw's trusted-operator model: authenticated Gateway operators, installed plugins, and intentional local execution surfaces remain trusted unless a separate policy, approval, allowlist, sandbox, or auth boundary is crossed. Impact This could let a restricted agent enable host command execution through configuration changes. Practical impact depends on the operator's configuration and whether lower-trust input can reach that path. Patched Versions The first stable patched version is 2026.11.4. Extended-stable users can update to 2026.10.33. Mitigations Upgrade to a patched version. Before upgrading, set tools.exec.mode to ask and deny untrusted delegated changes. As general hardening, keep channel and tool allowlists narrow, avoid sharing one Gateway between mutually untrusted users, and disable the affected feature when it is not needed.",
-      "affected": [
-        "openclaw@>= 2026.9.2, < 2026.10.33",
-        "openclaw@>= 2026.11.1, < 2026.11.4"
-      ],
-      "patched": [
-        "openclaw@2026.10.33",
-        "openclaw@2026.11.4"
-      ],
-      "platforms": [
-        "openclaw"
-      ],
-      "action": "Review the GitHub Security Advisory and update affected components; no CVE is assigned yet.",
-      "published": "2026-11-19T02:01:59Z",
-      "updated": "2026-11-19T02:01:59Z",
-      "references": [
-        "https://github.com/openclaw/openclaw/security/advisories/GHSA-pw3x-g8v8-fvj2"
-      ],
-      "source": "GitHub Security Advisory",
-      "repository": "openclaw/openclaw",
-      "github_advisory_url": "https://github.com/openclaw/openclaw/security/advisories/GHSA-pw3x-g8v8-fvj2",
-      "nvd_url": null,
-      "cvss_score": 8.8,
-      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-      "cwe_ids": [
-        "CWE-863"
-      ],
-      "credits": [
-        "doctoroakin"
-      ],
-      "aliases": [
-        "GHSA-pw3x-g8v8-fvj2"
       ],
       "source_feed": "ghsa-without-cve"
     },
