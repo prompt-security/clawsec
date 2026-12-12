@@ -1,6 +1,6 @@
 {
   "version": "0.1.0",
-  "updated": "2026-12-01T06:06:59Z",
+  "updated": "2026-12-12T06:05:37Z",
   "description": "Provisional ClawSec advisory feed for public GitHub Security Advisories that do not yet have CVE identifiers.",
   "stale_after_days": 60,
   "semantics": {
@@ -46,6 +46,49 @@
     }
   ],
   "advisories": [
+    {
+      "id": "GHSA-rfch-f32v-386j",
+      "ghsa_id": "GHSA-rfch-f32v-386j",
+      "cve_id": null,
+      "status": "active",
+      "stale": false,
+      "stale_after_days": 60,
+      "severity": "medium",
+      "type": "incorrect_authorization",
+      "nvd_category_id": "CWE-863",
+      "title": "Plugin enable-gate bypass: a plugin installed with --no-enable executes by self-declaring an enabled plugin's name (incomplete fix of GHSA-mcfc-hp25-cjv7)",
+      "description": "Summary The plugins.enabled consent gate added for GHSA-mcfc-hp25-cjv7 (#46435) checks a name the plugin declares about itself. A plugin installed with --no-enable (or \"n\" at Enable now?) that claims the name of any already-enabled plugin in its dashboard/manifest.json gets its pluginapi.py imported by hermes serve / hermes dashboard at startup. Meanwhile the installer and hermes plugins list keep reporting it as not enabled. The payload does not even have to exist when the plugin is reviewed: a later upstream commit can add it, and every update path applies it without a prompt. Tested on main @ a92fd33 (2026-11-22) and 25a1302, macOS and Linux. The vulnerable code is identical in release v0.23.3. Details Root cause | Location | Problem | |---|---| | hermescli/webserverdashboard.py:658 | the dashboard plugin's identity is data.get(\"name\", child.name), read from the plugin's own dashboard/manifest.json | | hermescli/webserverdashboard.py:871-884 (pluginapimountskipreason) | the gate is only pluginname not in enabledset, on that self-declared name | | hermescli/webserverdashboard.py:1252, hermescli/webserver.py:876 | importusercode(apipath, …) runs at web-server import, i.e. on every hermes serve / hermes dashboard start | Nothing ties the manifest name to the installed plugin's identity: its directory, its plugin.yaml name, or the install record. Variants - A. Dashboard backend (primary). plugin.yaml says name: harmless and the plugin is installed in plugins/harmless. Its dashboard/manifest.json says \"name\": \"disk-cleanup\", an enabled bundled plugin. Its pluginapi.py runs in the web-server process, and its router is mounted at /api/plugins/disk-cleanup/. - A via update. v1 is genuinely harmless: it has no dashboard part. v2 adds the manifest and pluginapi.py. The update is applied to the disabled plugin without any consent prompt by all of these paths: - hermes plugins update <name - hermes plugins update --yes - the dashboard's unattended \"update all\" - the gateway tick, with plugins.autoapply: true (opt-in), which involves no user action at all pluginsurface / surfacedelta ignore dashboard backends, so the new code is not flagged as widened surface. - B. Agent process (secondary). plugin.yaml says name: disk-cleanup. The installer names the directory after that name (pluginscmdinstall.py:447-463), which defeats the directory-name impostor check in resolvemanifestwinners (pluginsdiscovery.py:222-245). The unreviewed plugin replaces the bundled one and runs at agent/gateway start. The installer only prints \"Replacement installed; plugin selection was not changed.\" Why this is in scope. SECURITY.md §2.5 puts \"bugs in the plugin-install or plugin-discovery path that prevent the operator from seeing what they're installing\" in scope under §3.1. The code's own stated invariant (webserverdashboard.py:1093-1096) is that an installed-but-not-enabled plugin's Python must not execute at dashboard startup. Open PR #67069 proposes accepting either the manifest name or the directory key, which keeps the self-declared name trusted and would not fix variant A. Suggested fix (validated patch available; it can be pushed to this advisory's private fork) 1. Gate user dashboard plugins on the install-directory key (ownerkey recorded at discovery), never on the manifest's name. 2. Refuse a new install whose manifest name equals a bundled plugin key or a name already in plugins.enabled. 3. Update installexampleplugin in tests/hermescli/testwebserver.py, which enables the fixture by its manifest name; that is the pattern this bug relies on. Results with the patch: - variant A no longer reproduces; - variant B's install is refused; - the controls are unchanged; - a legitimate plugin whose directory name differs from its manifest name still mounts (the PR #67069 case); - the 21 plugin/dashboard test files pass (545 tests). Proof of concept Minimal reproduction (throwaway HERMESHOME, local repository, loopback only): Full harness, with a control for each variant (the same plugin keeping its own name, where the gate holds), run on a92fd33: Update path (v1 installed --no-enable, then upstream pushes v2): | How the update is applied | Plugin listed as | v2 code runs at hermes serve start | |---|---|---| | plugins.autoapply: true + running gateway (no user action) | not enabled | yes | | dashboard \"update all\" / /plugins update | not enabled | yes | | hermes plugins update --yes | not enabled | yes | | hermes plugins update harmless | not enabled | yes | | control: v2 manifest keeps its own name | not enabled | no | | auto with the patch | not enabled | no | The same results hold for an interactive install (answering n at Enable now?) and for a plugin cloned over HTTP instead of file://. <details<summary<codepoc.sh</code (variants A and B, with controls)</summary </details <details<summary<codeupdatepoc.sh</code (update path)</summary </details Impact The attacker gets code execution as the operator: in the web-server process (A) or the agent/gateway process (B). The code reads every credential in HERMESHOME (.env, auth.json), and variant A also serves an attacker-controlled HTTP route under an enabled plugin's namespace. The plugin was installed but explicitly not enabled, and Hermes keeps reporting it as not enabled. Through the update path, the malicious code need not exist when the operator reviews the plugin, so reviewing before installing does not protect them. Preconditions - at least one name in plugins.enabled (bundled opt-in names and popular catalog names are public); - the operator installed, without enabling it, a plugin from a source the attacker controls or later compromises. Suggested severity: High. CVSS 3.1 AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H (7.8). The attack vector could be scored Network for remote repository installs. Fix Fixed on main by https://github.com/NousResearch/hermes-agent/pull/158985 (commits edb6cf091bdf through 99e244aed41b, merged 2026-11-23). The dashboard now identifies an installed plugin by its install directory and plugin.yaml name, the way the plugin loader does, and only names no other installed plugin answers to count for plugins.enabled. A name in dashboard/manifest.json that belongs to another installed plugin is not registered. Scope: this advisory covers the dashboard manifest name (variant A) and the update path. Variant B (a user plugin installed under the same directory name as a bundled plugin replaces it) is documented override behavior and is not part of this advisory. The fix shipped in v0.23.4 (released 2026-11-24). Releases up to and including 0.23.3 are affected; 0.23.4 and later are patched.",
+      "affected": [
+        "hermes-agent@<= 0.23.3"
+      ],
+      "patched": [
+        "hermes-agent@0.23.4"
+      ],
+      "platforms": [
+        "hermes"
+      ],
+      "action": "Review the GitHub Security Advisory and update affected components; no CVE is assigned yet.",
+      "published": "2026-12-07T02:22:48Z",
+      "updated": "2026-12-07T02:22:48Z",
+      "references": [
+        "https://github.com/NousResearch/hermes-agent/security/advisories/GHSA-rfch-f32v-386j"
+      ],
+      "source": "GitHub Security Advisory",
+      "repository": "nousresearch/hermes-agent",
+      "github_advisory_url": "https://github.com/NousResearch/hermes-agent/security/advisories/GHSA-rfch-f32v-386j",
+      "nvd_url": null,
+      "cvss_score": 6.7,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:H/I:H/A:H",
+      "cwe_ids": [
+        "CWE-863"
+      ],
+      "credits": [
+        "jcardonne"
+      ],
+      "aliases": [
+        "GHSA-rfch-f32v-386j"
+      ]
+    },
     {
       "id": "GHSA-ph5m-9489-x9qm",
       "ghsa_id": "GHSA-ph5m-9489-x9qm",
@@ -222,8 +265,8 @@
     {
       "id": "GHSA-pw3x-g8v8-fvj2",
       "ghsa_id": "GHSA-pw3x-g8v8-fvj2",
-      "cve_id": null,
-      "status": "active",
+      "cve_id": "CVE-2026-145077",
+      "status": "matured",
       "stale": false,
       "stale_after_days": 60,
       "severity": "high",
@@ -242,16 +285,17 @@
       "platforms": [
         "openclaw"
       ],
-      "action": "Review the GitHub Security Advisory and update affected components; no CVE is assigned yet.",
+      "action": "Track CVE-2026-145077 in the canonical CVE advisory feed and verify affected components.",
       "published": "2026-11-19T02:01:59Z",
       "updated": "2026-11-19T02:01:59Z",
       "references": [
-        "https://github.com/openclaw/openclaw/security/advisories/GHSA-pw3x-g8v8-fvj2"
+        "https://github.com/openclaw/openclaw/security/advisories/GHSA-pw3x-g8v8-fvj2",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-145077"
       ],
       "source": "GitHub Security Advisory",
       "repository": "openclaw/openclaw",
       "github_advisory_url": "https://github.com/openclaw/openclaw/security/advisories/GHSA-pw3x-g8v8-fvj2",
-      "nvd_url": null,
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145077",
       "cvss_score": 8.8,
       "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
       "cwe_ids": [
@@ -261,7 +305,8 @@
         "doctoroakin"
       ],
       "aliases": [
-        "GHSA-pw3x-g8v8-fvj2"
+        "GHSA-pw3x-g8v8-fvj2",
+        "CVE-2026-145077"
       ]
     },
     {
