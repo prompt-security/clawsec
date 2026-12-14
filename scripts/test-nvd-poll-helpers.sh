@@ -231,12 +231,12 @@ test_authenticated_retry_and_header() {
 
   local warning
   warning="$(nvd_warn_if_unauthenticated)"
-  if printf '%s\n' "$warning" | grep -F -q -- "$NVD_API_KEY"; then
+  if grep -F -q -- "$NVD_API_KEY" <<< "$warning"; then
     fail "authenticated status line printed the API key"
   else
     pass "authenticated status line does not print the API key"
   fi
-  if printf '%s\n' "$warning" | grep -F -q "apiKey header"; then
+  if grep -F -q "apiKey header" <<< "$warning"; then
     pass "authenticated status line describes the header"
   else
     fail "authenticated status line should describe the header"
@@ -361,7 +361,7 @@ test_unauthenticated_pace() {
   assert_eq "$NVD_API_KEY_IS_SET" "0" "an empty API key falls back to unauthenticated requests"
   local warning
   warning="$(nvd_warn_if_unauthenticated)"
-  if printf '%s\n' "$warning" | grep -F -q "::warning::" && printf '%s\n' "$warning" | grep -F -q "unauthenticated"; then
+  if grep -F -q "::warning::" <<< "$warning" && grep -F -q "unauthenticated" <<< "$warning"; then
     pass "missing API key emits an unauthenticated warning"
   else
     fail "missing API key should warn and fall back"
@@ -606,20 +606,20 @@ test_nvidia_query_coverage() {
     'virtualMatchString|cpe:2.3:a:nvidia:nemoclaw' \
     'virtualMatchString|cpe:2.3:a:nvidia:openshell'
   do
-    if printf '%s\n' "$specs" | grep -F -x -q -- "$expected"; then
+    if grep -F -x -q -- "$expected" <<< "$specs"; then
       pass "NVD query spec includes ${expected}"
     else
       fail "NVD query spec missing ${expected}"
     fi
   done
 
-  if printf '%s\n' "$specs" | grep -E -x -q 'keyword\|OpenShell'; then
+  if grep -E -x -q 'keyword\|OpenShell' <<< "$specs"; then
     fail "bare keyword|OpenShell query would pull unrelated OpenShell mentions"
   else
     pass "NVD queries do not use a bare OpenShell keyword"
   fi
 
-  if printf '%s' "$pattern" | tr '|' '\n' | grep -E -i -x -q 'openshell'; then
+  if grep -E -i -x -q 'openshell' <<< "${pattern//|/$'\n'}"; then
     fail "post-filter keyword pattern contains a bare OpenShell alternative"
   else
     pass "post-filter keyword pattern has no bare OpenShell alternative"
