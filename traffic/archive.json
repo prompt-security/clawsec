@@ -2,7 +2,7 @@
   "version": 1,
   "repository": "prompt-security/clawsec",
   "archive_started_at": "2026-06-11T05:30:48.094Z",
-  "updated_at": "2026-12-14T03:32:17.995Z",
+  "updated_at": "2026-12-15T03:29:04.304Z",
   "daily": {
     "views": [
       {
@@ -1004,6 +1004,16 @@
         "timestamp": "2026-12-11T00:00:00Z",
         "count": 30,
         "uniques": 23
+      },
+      {
+        "timestamp": "2026-12-12T00:00:00Z",
+        "count": 30,
+        "uniques": 13
+      },
+      {
+        "timestamp": "2026-12-13T00:00:00Z",
+        "count": 28,
+        "uniques": 21
       }
     ],
     "clones": [
@@ -2006,6 +2016,16 @@
         "timestamp": "2026-12-11T00:00:00Z",
         "count": 341,
         "uniques": 163
+      },
+      {
+        "timestamp": "2026-12-12T00:00:00Z",
+        "count": 337,
+        "uniques": 116
+      },
+      {
+        "timestamp": "2026-12-13T00:00:00Z",
+        "count": 338,
+        "uniques": 110
       }
     ]
   },
@@ -12143,6 +12163,62 @@
           },
           {
             "referrer": "statics.teams.cdn.office.net",
+            "count": 2,
+            "uniques": 2
+          },
+          {
+            "referrer": "chatgpt.com",
+            "count": 1,
+            "uniques": 1
+          }
+        ]
+      },
+      {
+        "captured_at": "2026-12-15T03:29:04.304Z",
+        "date": "2026-12-15",
+        "entries": [
+          {
+            "referrer": "github.com",
+            "count": 51,
+            "uniques": 47
+          },
+          {
+            "referrer": "Google",
+            "count": 27,
+            "uniques": 15
+          },
+          {
+            "referrer": "prompt.security",
+            "count": 16,
+            "uniques": 14
+          },
+          {
+            "referrer": "linkedin.com",
+            "count": 13,
+            "uniques": 11
+          },
+          {
+            "referrer": "com.linkedin.android",
+            "count": 4,
+            "uniques": 4
+          },
+          {
+            "referrer": "statics.teams.cdn.office.net",
+            "count": 3,
+            "uniques": 2
+          },
+          {
+            "referrer": "Bing",
+            "count": 2,
+            "uniques": 2
+          },
+          {
+            "referrer": "link.zhihu.com",
+            "count": 2,
+            "uniques": 2
+          },
+          {
+            "referrer": "reddit.com",
             "count": 2,
             "uniques": 2
           },
@@ -24496,6 +24572,72 @@
             "uniques": 3
           }
         ]
+      },
+      {
+        "captured_at": "2026-12-15T03:29:04.304Z",
+        "date": "2026-12-15",
+        "entries": [
+          {
+            "path": "/prompt-security/clawsec",
+            "title": "Overview",
+            "count": 221,
+            "uniques": 184
+          },
+          {
+            "path": "/prompt-security/clawsec/pulls",
+            "title": "/pulls",
+            "count": 10,
+            "uniques": 7
+          },
+          {
+            "path": "/prompt-security/clawsec/issues",
+            "title": "/issues",
+            "count": 8,
+            "uniques": 7
+          },
+          {
+            "path": "/prompt-security/clawsec/actions",
+            "title": "/actions",
+            "count": 6,
+            "uniques": 4
+          },
+          {
+            "path": "/prompt-security/clawsec/discussions",
+            "title": "/discussions",
+            "count": 6,
+            "uniques": 4
+          },
+          {
+            "path": "/prompt-security/clawsec/pull/423",
+            "title": "/pull/423",
+            "count": 4,
+            "uniques": 1
+          },
+          {
+            "path": "/prompt-security/clawsec/pull/424",
+            "title": "/pull/424",
+            "count": 4,
+            "uniques": 1
+          },
+          {
+            "path": "/prompt-security/clawsec/blob/main/README.md",
+            "title": "/blob/main/README.md",
+            "count": 3,
+            "uniques": 3
+          },
+          {
+            "path": "/prompt-security/clawsec/blob/main/public/video/soul-guardian-demo.mp4",
+            "title": "/blob/main/public/video/soul-guardian-demo.mp4",
+            "count": 3,
+            "uniques": 3
+          },
+          {
+            "path": "/prompt-security/clawsec/tree/main/advisories",
+            "title": "/tree/main/advisories",
+            "count": 3,
+            "uniques": 3
+          }
+        ]
       }
     ]
   },
@@ -26742,6 +26884,18 @@
       "clones_window": {
         "count": 4859,
         "uniques": 1384
+      }
+    },
+    {
+      "captured_at": "2026-12-15T03:29:04.304Z",
+      "date": "2026-12-15",
+      "views_window": {
+        "count": 377,
+        "uniques": 246
+      },
+      "clones_window": {
+        "count": 4998,
+        "uniques": 1386
       }
     }
   ]
