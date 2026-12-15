@@ -51,7 +51,7 @@ while read -r _local_ref local_sha _remote_ref remote_sha; do
     base="$remote_sha"
   fi
 
-  git rev-list "${range_opts[@]}" | grep -q . || continue   # nothing new
+  [[ -n "$(git rev-list --max-count=1 "${range_opts[@]}")" ]] || continue   # nothing new
 
   gitleaks git --redact --no-banner --log-opts="${range_opts[*]}" || status=1
 
