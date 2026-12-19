@@ -1,6 +1,6 @@
 {
   "version": "0.1.0",
-  "updated": "2026-12-15T07:08:17Z",
+  "updated": "2026-12-19T06:04:25Z",
   "description": "Provisional ClawSec advisory feed for public GitHub Security Advisories that do not yet have CVE identifiers.",
   "stale_after_days": 60,
   "semantics": {
@@ -47,10 +47,98 @@
   ],
   "advisories": [
     {
-      "id": "GHSA-rfch-f32v-386j",
-      "ghsa_id": "GHSA-rfch-f32v-386j",
+      "id": "GHSA-3wpq-8cfx-pc7f",
+      "ghsa_id": "GHSA-3wpq-8cfx-pc7f",
       "cve_id": null,
       "status": "active",
+      "stale": false,
+      "stale_after_days": 60,
+      "severity": "critical",
+      "type": "github_security_advisory",
+      "nvd_category_id": "CWE-444",
+      "title": "openshell-supervisor-network: GraphQL POST requests are classified from the body only, so a mutation in the query string bypasses GraphQL operation policy",
+      "description": "Summary and impact A sandboxed workload could run a GraphQL operation that the OpenShell network policy denies. This affects allowed GraphQL endpoints that give URL parameters precedence over the body of a POST request. OpenShell checked the operation in the request body. The server could select a different operation from the URL and run it with the permissions granted to the upstream account. In the tested configuration, the policy restricted both operations and fields. The workload could read and delete protected records. The CVSS 3.1 score of 9.6 (Critical) applies to that configuration. In a second test, the policy restricted only operation types and already allowed reads. The score for that configuration was 7.7 (High). Affected versions OpenShell stable releases 0.0.37 through 0.1.12 are affected. Testing confirmed the issue on 0.1.7 and 0.1.12. A review of the source history established the first affected release. Remediation Upgrade to OpenShell 0.1.13 or later. Version 0.1.13 is the first stable release with the fix. Users on affected 0.0.x releases must upgrade because there will be no backport. The updated proxy rejects GraphQL POST requests that include operation parameters in the URL. Clients must send those parameters in a UTF-8 JSON body with a JSON content type. The proxy also accepts +json media types.",
+      "affected": [
+        "openshell@>= 0.0.37, <= 0.1.12"
+      ],
+      "patched": [
+        "openshell@0.1.13"
+      ],
+      "platforms": [
+        "openshell"
+      ],
+      "action": "Review the GitHub Security Advisory and update affected components; no CVE is assigned yet.",
+      "published": "2026-12-16T16:45:38Z",
+      "updated": "2026-12-16T16:45:38Z",
+      "references": [
+        "https://github.com/ai-openshell/openshell/security/advisories/GHSA-3wpq-8cfx-pc7f"
+      ],
+      "source": "GitHub Security Advisory",
+      "repository": "nvidia/openshell",
+      "github_advisory_url": "https://github.com/ai-openshell/openshell/security/advisories/GHSA-3wpq-8cfx-pc7f",
+      "nvd_url": null,
+      "cvss_score": 9.6,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:N",
+      "cwe_ids": [
+        "CWE-444",
+        "CWE-863"
+      ],
+      "credits": [
+        "imdadvs"
+      ],
+      "aliases": [
+        "GHSA-3wpq-8cfx-pc7f"
+      ]
+    },
+    {
+      "id": "GHSA-g344-x5pr-jph6",
+      "ghsa_id": "GHSA-g344-x5pr-jph6",
+      "cve_id": null,
+      "status": "active",
+      "stale": false,
+      "stale_after_days": 60,
+      "severity": "critical",
+      "type": "github_security_advisory",
+      "nvd_category_id": "CWE-115",
+      "title": "MCP and GraphQL L7 policy bypass via case-variant JSON keys",
+      "description": "Summary and impact A sandboxed workload could invoke a tool or run a GraphQL operation that the OpenShell network policy denies. This affects policies that allow access to a service but restrict the tools, operations, or fields a workload can use. If the service ignores case in JSON field names, it can interpret a request differently from OpenShell. The same mismatch can occur with GraphQL query parameters when the service ignores case in parameter names. The impact depends on the permissions of the account used to access the service. In the tested Model Context Protocol (MCP) configuration, the workload could read and delete protected records. The CVSS 3.1 score of 9.6 (Critical) applies to that configuration. Affected versions The first affected stable release depends on the protocol OpenShell inspects. | Protocol | First affected version | Last affected version | | --- | --- | --- | | GraphQL over HTTP | 0.0.37 | 0.1.12 | | GraphQL over WebSocket | 0.0.39 | 0.1.12 | | JSON-RPC and MCP | 0.0.72 | 0.1.12 | Remediation Upgrade to OpenShell 0.1.13 or later. Version 0.1.13 is the first stable release with the fix. Users on affected 0.0.x releases must upgrade because there will be no backport. The updated proxy rejects ambiguous or repeated protocol fields before forwarding the request. This check applies in both enforce and audit modes.",
+      "affected": [
+        "OpenShell@>= 0.0.37, <= 0.1.12"
+      ],
+      "patched": [
+        "OpenShell@0.1.13"
+      ],
+      "platforms": [
+        "openshell"
+      ],
+      "action": "Review the GitHub Security Advisory and update affected components; no CVE is assigned yet.",
+      "published": "2026-12-16T16:45:34Z",
+      "updated": "2026-12-16T16:45:35Z",
+      "references": [
+        "https://github.com/ai-openshell/openshell/security/advisories/GHSA-g344-x5pr-jph6"
+      ],
+      "source": "GitHub Security Advisory",
+      "repository": "nvidia/openshell",
+      "github_advisory_url": "https://github.com/ai-openshell/openshell/security/advisories/GHSA-g344-x5pr-jph6",
+      "nvd_url": null,
+      "cvss_score": 9.6,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:N",
+      "cwe_ids": [
+        "CWE-115",
+        "CWE-1289"
+      ],
+      "credits": [
+        "lzrsnvrd"
+      ],
+      "aliases": [
+        "GHSA-g344-x5pr-jph6"
+      ]
+    },
+    {
+      "id": "GHSA-rfch-f32v-386j",
+      "ghsa_id": "GHSA-rfch-f32v-386j",
+      "cve_id": "CVE-2026-153028",
+      "status": "matured",
       "stale": false,
       "stale_after_days": 60,
       "severity": "medium",
@@ -67,16 +155,17 @@
       "platforms": [
         "hermes"
       ],
-      "action": "Review the GitHub Security Advisory and update affected components; no CVE is assigned yet.",
+      "action": "Track CVE-2026-153028 in the canonical CVE advisory feed and verify affected components.",
       "published": "2026-12-07T02:22:48Z",
-      "updated": "2026-12-07T02:22:48Z",
+      "updated": "2026-12-16T19:06:45Z",
       "references": [
-        "https://github.com/NousResearch/hermes-agent/security/advisories/GHSA-rfch-f32v-386j"
+        "https://github.com/NousResearch/hermes-agent/security/advisories/GHSA-rfch-f32v-386j",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-153028"
       ],
       "source": "GitHub Security Advisory",
       "repository": "nousresearch/hermes-agent",
       "github_advisory_url": "https://github.com/NousResearch/hermes-agent/security/advisories/GHSA-rfch-f32v-386j",
-      "nvd_url": null,
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153028",
       "cvss_score": 6.7,
       "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:H/I:H/A:H",
       "cwe_ids": [
@@ -86,7 +175,8 @@
         "jcardonne"
       ],
       "aliases": [
-        "GHSA-rfch-f32v-386j"
+        "GHSA-rfch-f32v-386j",
+        "CVE-2026-153028"
       ]
     },
     {
