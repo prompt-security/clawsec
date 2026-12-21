@@ -2,7 +2,7 @@
   "version": 1,
   "repository": "prompt-security/clawsec",
   "archive_started_at": "2026-06-11T05:30:48.094Z",
-  "updated_at": "2026-12-20T03:22:42.438Z",
+  "updated_at": "2026-12-21T03:24:49.872Z",
   "daily": {
     "views": [
       {
@@ -1039,6 +1039,11 @@
         "timestamp": "2026-12-18T00:00:00Z",
         "count": 28,
         "uniques": 26
+      },
+      {
+        "timestamp": "2026-12-19T00:00:00Z",
+        "count": 16,
+        "uniques": 15
       }
     ],
     "clones": [
@@ -2076,6 +2081,11 @@
         "timestamp": "2026-12-18T00:00:00Z",
         "count": 524,
         "uniques": 144
+      },
+      {
+        "timestamp": "2026-12-19T00:00:00Z",
+        "count": 324,
+        "uniques": 99
       }
     ]
   },
@@ -12554,6 +12564,62 @@
           },
           {
             "referrer": "Baidu",
+            "count": 1,
+            "uniques": 1
+          }
+        ]
+      },
+      {
+        "captured_at": "2026-12-21T03:24:49.872Z",
+        "date": "2026-12-21",
+        "entries": [
+          {
+            "referrer": "github.com",
+            "count": 38,
+            "uniques": 34
+          },
+          {
+            "referrer": "Google",
+            "count": 28,
+            "uniques": 14
+          },
+          {
+            "referrer": "linkedin.com",
+            "count": 13,
+            "uniques": 12
+          },
+          {
+            "referrer": "prompt.security",
+            "count": 12,
+            "uniques": 10
+          },
+          {
+            "referrer": "com.linkedin.android",
+            "count": 4,
+            "uniques": 4
+          },
+          {
+            "referrer": "teams.public.onecdn.static.microsoft",
+            "count": 3,
+            "uniques": 2
+          },
+          {
+            "referrer": "Bing",
+            "count": 2,
+            "uniques": 2
+          },
+          {
+            "referrer": "DuckDuckGo",
+            "count": 2,
+            "uniques": 1
+          },
+          {
+            "referrer": "Baidu",
+            "count": 1,
+            "uniques": 1
+          },
+          {
+            "referrer": "chatgpt.com",
             "count": 1,
             "uniques": 1
           }
@@ -25298,6 +25364,72 @@
             "uniques": 3
           }
         ]
+      },
+      {
+        "captured_at": "2026-12-21T03:24:49.872Z",
+        "date": "2026-12-21",
+        "entries": [
+          {
+            "path": "/prompt-security/clawsec",
+            "title": "Overview",
+            "count": 215,
+            "uniques": 165
+          },
+          {
+            "path": "/prompt-security/clawsec/pulls",
+            "title": "/pulls",
+            "count": 22,
+            "uniques": 13
+          },
+          {
+            "path": "/prompt-security/clawsec/discussions",
+            "title": "/discussions",
+            "count": 11,
+            "uniques": 5
+          },
+          {
+            "path": "/prompt-security/clawsec/issues",
+            "title": "/issues",
+            "count": 9,
+            "uniques": 7
+          },
+          {
+            "path": "/prompt-security/clawsec/actions",
+            "title": "/actions",
+            "count": 7,
+            "uniques": 3
+          },
+          {
+            "path": "/prompt-security/clawsec/releases",
+            "title": "/releases",
+            "count": 5,
+            "uniques": 4
+          },
+          {
+            "path": "/prompt-security/clawsec/tree/main/skills",
+            "title": "/tree/main/skills",
+            "count": 5,
+            "uniques": 4
+          },
+          {
+            "path": "/prompt-security/clawsec/pull/426",
+            "title": "/pull/426",
+            "count": 5,
+            "uniques": 2
+          },
+          {
+            "path": "/prompt-security/clawsec/wiki",
+            "title": "/wiki",
+            "count": 4,
+            "uniques": 4
+          },
+          {
+            "path": "/prompt-security/clawsec/actions/workflows/poll-nvd-cves.yml",
+            "title": "/actions/workflows/poll-nvd-cves.yml",
+            "count": 4,
+            "uniques": 3
+          }
+        ]
       }
     ]
   },
@@ -27616,6 +27748,18 @@
       "clones_window": {
         "count": 5413,
         "uniques": 1374
+      }
+    },
+    {
+      "captured_at": "2026-12-21T03:24:49.872Z",
+      "date": "2026-12-21",
+      "views_window": {
+        "count": 397,
+        "uniques": 248
+      },
+      "clones_window": {
+        "count": 5489,
+        "uniques": 1386
       }
     }
   ]
