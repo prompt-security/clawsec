@@ -2,7 +2,7 @@
   "version": 1,
   "repository": "prompt-security/clawsec",
   "archive_started_at": "2026-06-11T05:30:48.094Z",
-  "updated_at": "2026-12-21T03:24:49.872Z",
+  "updated_at": "2026-12-22T03:22:38.880Z",
   "daily": {
     "views": [
       {
@@ -1044,6 +1044,11 @@
         "timestamp": "2026-12-19T00:00:00Z",
         "count": 16,
         "uniques": 15
+      },
+      {
+        "timestamp": "2026-12-20T00:00:00Z",
+        "count": 29,
+        "uniques": 23
       }
     ],
     "clones": [
@@ -2086,6 +2091,11 @@
         "timestamp": "2026-12-19T00:00:00Z",
         "count": 324,
         "uniques": 99
+      },
+      {
+        "timestamp": "2026-12-20T00:00:00Z",
+        "count": 311,
+        "uniques": 113
       }
     ]
   },
@@ -12620,6 +12630,62 @@
           },
           {
             "referrer": "chatgpt.com",
+            "count": 1,
+            "uniques": 1
+          }
+        ]
+      },
+      {
+        "captured_at": "2026-12-22T03:22:38.880Z",
+        "date": "2026-12-22",
+        "entries": [
+          {
+            "referrer": "github.com",
+            "count": 47,
+            "uniques": 42
+          },
+          {
+            "referrer": "Google",
+            "count": 28,
+            "uniques": 14
+          },
+          {
+            "referrer": "prompt.security",
+            "count": 11,
+            "uniques": 9
+          },
+          {
+            "referrer": "linkedin.com",
+            "count": 7,
+            "uniques": 6
+          },
+          {
+            "referrer": "teams.public.onecdn.static.microsoft",
+            "count": 3,
+            "uniques": 2
+          },
+          {
+            "referrer": "Bing",
+            "count": 2,
+            "uniques": 2
+          },
+          {
+            "referrer": "DuckDuckGo",
+            "count": 2,
+            "uniques": 1
+          },
+          {
+            "referrer": "Baidu",
+            "count": 1,
+            "uniques": 1
+          },
+          {
+            "referrer": "chatgpt.com",
+            "count": 1,
+            "uniques": 1
+          },
+          {
+            "referrer": "reddit.com",
             "count": 1,
             "uniques": 1
           }
@@ -25430,6 +25496,72 @@
             "uniques": 3
           }
         ]
+      },
+      {
+        "captured_at": "2026-12-22T03:22:38.880Z",
+        "date": "2026-12-22",
+        "entries": [
+          {
+            "path": "/prompt-security/clawsec",
+            "title": "Overview",
+            "count": 205,
+            "uniques": 155
+          },
+          {
+            "path": "/prompt-security/clawsec/pulls",
+            "title": "/pulls",
+            "count": 21,
+            "uniques": 12
+          },
+          {
+            "path": "/prompt-security/clawsec/discussions",
+            "title": "/discussions",
+            "count": 11,
+            "uniques": 5
+          },
+          {
+            "path": "/prompt-security/clawsec/issues",
+            "title": "/issues",
+            "count": 10,
+            "uniques": 9
+          },
+          {
+            "path": "/prompt-security/clawsec/actions",
+            "title": "/actions",
+            "count": 7,
+            "uniques": 3
+          },
+          {
+            "path": "/prompt-security/clawsec/wiki",
+            "title": "/wiki",
+            "count": 5,
+            "uniques": 5
+          },
+          {
+            "path": "/prompt-security/clawsec/blob/main/public/video/soul-guardian-demo.mp4",
+            "title": "/blob/main/public/video/soul-guardian-demo.mp4",
+            "count": 5,
+            "uniques": 4
+          },
+          {
+            "path": "/prompt-security/clawsec/releases",
+            "title": "/releases",
+            "count": 5,
+            "uniques": 4
+          },
+          {
+            "path": "/prompt-security/clawsec/pull/426",
+            "title": "/pull/426",
+            "count": 5,
+            "uniques": 2
+          },
+          {
+            "path": "/prompt-security/clawsec/actions/workflows/poll-nvd-cves.yml",
+            "title": "/actions/workflows/poll-nvd-cves.yml",
+            "count": 4,
+            "uniques": 3
+          }
+        ]
       }
     ]
   },
@@ -27760,6 +27892,18 @@
       "clones_window": {
         "count": 5489,
         "uniques": 1386
+      }
+    },
+    {
+      "captured_at": "2026-12-22T03:22:38.880Z",
+      "date": "2026-12-22",
+      "views_window": {
+        "count": 397,
+        "uniques": 247
+      },
+      "clones_window": {
+        "count": 5579,
+        "uniques": 1410
       }
     }
   ]
