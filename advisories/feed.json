@@ -1,8 +1,209 @@
 {
   "version": "0.0.3",
-  "updated": "2026-12-15T07:08:17Z",
+  "updated": "2026-12-23T06:04:41Z",
   "description": "Community-driven security advisory feed for ClawSec. Automatically updated with OpenClaw-related CVEs from NVD and community-reported security incidents.",
   "advisories": [
+    {
+      "id": "CVE-2026-156522",
+      "severity": "medium",
+      "type": "missing_authorization",
+      "nvd_category_id": "CWE-862",
+      "title": "A flaw has been found in NousResearch hermes-agent up to 0.23.1. Impacted is the function fs_write_t...",
+      "description": "A flaw has been found in NousResearch hermes-agent up to 0.23.1. Impacted is the function fs_write_text of the file hermes_cli/web_routers/files.py of the component Dashboard Web Server. This manipulation of the argument path causes missing authorization. The attack needs to be launched locally. The exploit has been published and may be used. Upgrading to version 0.23.2 is recommended to address this issue. Patch name: 97039b436b9ddc30ba9aa6f1ae8e62de511fa866. It is suggested to upgrade the affected component.",
+      "affected": [
+        "hermes@*"
+      ],
+      "platforms": [
+        "hermes"
+      ],
+      "action": "Review and update affected components. See NVD for remediation details.",
+      "published": "2026-12-21T23:19:02.323",
+      "references": [
+        "https://github.com/NousResearch/hermes-agent",
+        "https://github.com/NousResearch/hermes-agent/",
+        "https://github.com/NousResearch/hermes-agent/commit/97039b436b9ddc30ba9aa6f1ae8e62de511fa866"
+      ],
+      "cvss_score": 5.3,
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156522",
+      "exploitability_score": "medium",
+      "exploitability_rationale": "Medium CVSS score (5.3); requires local access",
+      "attack_vector_analysis": {
+        "is_network_accessible": false,
+        "requires_authentication": true,
+        "requires_user_interaction": false,
+        "complexity": "low"
+      },
+      "exploit_detection": {
+        "exploit_available": false,
+        "exploit_sources": []
+      }
+    },
+    {
+      "id": "CVE-2026-156023",
+      "severity": "medium",
+      "type": "path_traversal",
+      "nvd_category_id": "CWE-22",
+      "title": "Mission Control 2.4.0 before 2.4.1 contains a path traversal vulnerability in checkWorkspaceOverride...",
+      "description": "Mission Control 2.4.0 before 2.4.1 contains a path traversal vulnerability in checkWorkspaceOverride() that allows authenticated operators to escape OPENCLAW_STATE_DIR by supplying whitespace-padded workspace paths. Attackers can submit a path with leading whitespace that passes validation then becomes absolute after trimming, enabling reading and writing agent instruction files in arbitrary host directories.",
+      "affected": [
+        "openclaw@*",
+        "nanoclaw@*",
+        "hermes@*",
+        "picoclaw@*"
+      ],
+      "platforms": [
+        "openclaw",
+        "nanoclaw",
+        "hermes",
+        "picoclaw"
+      ],
+      "action": "Review and update affected components. See NVD for remediation details.",
+      "published": "2026-12-20T21:16:36.250",
+      "references": [
+        "https://github.com/builderz-labs/mission-control/blob/v2.4.0/src/lib/agent-workspace.ts#L75-L92",
+        "https://github.com/builderz-labs/mission-control/commit/d2e7d47c0788ea2a8c2e020ed6d775da96d1ffe6",
+        "https://github.com/builderz-labs/mission-control/releases/tag/v2.4.1"
+      ],
+      "cvss_score": 5.4,
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156023",
+      "exploitability_score": "medium",
+      "exploitability_rationale": "Medium CVSS score (5.4); network accessible; path traversal affects agents with file access",
+      "attack_vector_analysis": {
+        "is_network_accessible": true,
+        "requires_authentication": true,
+        "requires_user_interaction": false,
+        "complexity": "low"
+      },
+      "exploit_detection": {
+        "exploit_available": false,
+        "exploit_sources": []
+      }
+    },
+    {
+      "id": "CVE-2026-155663",
+      "severity": "medium",
+      "type": "missing_authentication_for_critical_function",
+      "nvd_category_id": "CWE-306",
+      "title": "LobsterAI 2026.3.30 before 2026.10.13 contains a missing authentication vulnerability in the loopbac...",
+      "description": "LobsterAI 2026.3.30 before 2026.10.13 contains a missing authentication vulnerability in the loopback OpenClaw token proxy that forwards unauthenticated requests with the user's access token. Local processes running as any user can send requests to the proxy's 127.0.0.1 port to make authenticated upstream calls, consuming the signed-in user's model quota.",
+      "affected": [
+        "openclaw@*"
+      ],
+      "platforms": [
+        "openclaw"
+      ],
+      "action": "Review and update affected components. See NVD for remediation details.",
+      "published": "2026-12-18T13:18:05.693",
+      "references": [
+        "https://github.com/netease-youdao/LobsterAI/blob/2026.9.23/src/main/libs/openclawTokenProxy.ts#L193-L230",
+        "https://github.com/netease-youdao/LobsterAI/commit/2d7750924a003d92645b412bfd1d590fcb68f6b4",
+        "https://github.com/netease-youdao/LobsterAI/issues/2797"
+      ],
+      "cvss_score": 4.4,
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155663",
+      "exploitability_score": "medium",
+      "exploitability_rationale": "Medium CVSS score (4.4); requires local access",
+      "attack_vector_analysis": {
+        "is_network_accessible": false,
+        "requires_authentication": true,
+        "requires_user_interaction": false,
+        "complexity": "low"
+      },
+      "exploit_detection": {
+        "exploit_available": false,
+        "exploit_sources": []
+      }
+    },
+    {
+      "id": "GHSA-3wpq-8cfx-pc7f",
+      "ghsa_id": "GHSA-3wpq-8cfx-pc7f",
+      "cve_id": null,
+      "status": "active",
+      "stale": false,
+      "stale_after_days": 60,
+      "severity": "critical",
+      "type": "github_security_advisory",
+      "nvd_category_id": "CWE-444",
+      "title": "openshell-supervisor-network: GraphQL POST requests are classified from the body only, so a mutation in the query string bypasses GraphQL operation policy",
+      "description": "Summary and impact A sandboxed workload could run a GraphQL operation that the OpenShell network policy denies. This affects allowed GraphQL endpoints that give URL parameters precedence over the body of a POST request. OpenShell checked the operation in the request body. The server could select a different operation from the URL and run it with the permissions granted to the upstream account. In the tested configuration, the policy restricted both operations and fields. The workload could read and delete protected records. The CVSS 3.1 score of 9.6 (Critical) applies to that configuration. In a second test, the policy restricted only operation types and already allowed reads. The score for that configuration was 7.7 (High). Affected versions OpenShell stable releases 0.0.37 through 0.1.12 are affected. Testing confirmed the issue on 0.1.7 and 0.1.12. A review of the source history established the first affected release. Remediation Upgrade to OpenShell 0.1.13 or later. Version 0.1.13 is the first stable release with the fix. Users on affected 0.0.x releases must upgrade because there will be no backport. The updated proxy rejects GraphQL POST requests that include operation parameters in the URL. Clients must send those parameters in a UTF-8 JSON body with a JSON content type. The proxy also accepts +json media types.",
+      "affected": [
+        "openshell@>= 0.0.37, <= 0.1.12"
+      ],
+      "patched": [
+        "openshell@0.1.13"
+      ],
+      "platforms": [
+        "openshell"
+      ],
+      "action": "Review the GitHub Security Advisory and update affected components; no CVE is assigned yet.",
+      "published": "2026-12-16T16:45:38Z",
+      "updated": "2026-12-16T16:45:38Z",
+      "references": [
+        "https://github.com/ai-openshell/openshell/security/advisories/GHSA-3wpq-8cfx-pc7f"
+      ],
+      "source": "GitHub Security Advisory",
+      "repository": "nvidia/openshell",
+      "github_advisory_url": "https://github.com/ai-openshell/openshell/security/advisories/GHSA-3wpq-8cfx-pc7f",
+      "nvd_url": null,
+      "cvss_score": 9.6,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:N",
+      "cwe_ids": [
+        "CWE-444",
+        "CWE-863"
+      ],
+      "credits": [
+        "imdadvs"
+      ],
+      "aliases": [
+        "GHSA-3wpq-8cfx-pc7f"
+      ],
+      "source_feed": "ghsa-without-cve"
+    },
+    {
+      "id": "GHSA-g344-x5pr-jph6",
+      "ghsa_id": "GHSA-g344-x5pr-jph6",
+      "cve_id": null,
+      "status": "active",
+      "stale": false,
+      "stale_after_days": 60,
+      "severity": "critical",
+      "type": "github_security_advisory",
+      "nvd_category_id": "CWE-115",
+      "title": "MCP and GraphQL L7 policy bypass via case-variant JSON keys",
+      "description": "Summary and impact A sandboxed workload could invoke a tool or run a GraphQL operation that the OpenShell network policy denies. This affects policies that allow access to a service but restrict the tools, operations, or fields a workload can use. If the service ignores case in JSON field names, it can interpret a request differently from OpenShell. The same mismatch can occur with GraphQL query parameters when the service ignores case in parameter names. The impact depends on the permissions of the account used to access the service. In the tested Model Context Protocol (MCP) configuration, the workload could read and delete protected records. The CVSS 3.1 score of 9.6 (Critical) applies to that configuration. Affected versions The first affected stable release depends on the protocol OpenShell inspects. | Protocol | First affected version | Last affected version | | --- | --- | --- | | GraphQL over HTTP | 0.0.37 | 0.1.12 | | GraphQL over WebSocket | 0.0.39 | 0.1.12 | | JSON-RPC and MCP | 0.0.72 | 0.1.12 | Remediation Upgrade to OpenShell 0.1.13 or later. Version 0.1.13 is the first stable release with the fix. Users on affected 0.0.x releases must upgrade because there will be no backport. The updated proxy rejects ambiguous or repeated protocol fields before forwarding the request. This check applies in both enforce and audit modes.",
+      "affected": [
+        "OpenShell@>= 0.0.37, <= 0.1.12"
+      ],
+      "patched": [
+        "OpenShell@0.1.13"
+      ],
+      "platforms": [
+        "openshell"
+      ],
+      "action": "Review the GitHub Security Advisory and update affected components; no CVE is assigned yet.",
+      "published": "2026-12-16T16:45:34Z",
+      "updated": "2026-12-16T16:45:35Z",
+      "references": [
+        "https://github.com/ai-openshell/openshell/security/advisories/GHSA-g344-x5pr-jph6"
+      ],
+      "source": "GitHub Security Advisory",
+      "repository": "nvidia/openshell",
+      "github_advisory_url": "https://github.com/ai-openshell/openshell/security/advisories/GHSA-g344-x5pr-jph6",
+      "nvd_url": null,
+      "cvss_score": 9.6,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:N",
+      "cwe_ids": [
+        "CWE-115",
+        "CWE-1289"
+      ],
+      "credits": [
+        "lzrsnvrd"
+      ],
+      "aliases": [
+        "GHSA-g344-x5pr-jph6"
+      ],
+      "source_feed": "ghsa-without-cve"
+    },
     {
       "id": "CVE-2026-150227",
       "severity": "high",
@@ -741,8 +942,8 @@
     {
       "id": "GHSA-rfch-f32v-386j",
       "ghsa_id": "GHSA-rfch-f32v-386j",
-      "cve_id": null,
-      "status": "active",
+      "cve_id": "CVE-2026-153028",
+      "status": "matured",
       "stale": false,
       "stale_after_days": 60,
       "severity": "medium",
@@ -759,16 +960,17 @@
       "platforms": [
         "hermes"
       ],
-      "action": "Review the GitHub Security Advisory and update affected components; no CVE is assigned yet.",
+      "action": "Track CVE-2026-153028 in the canonical CVE advisory feed and verify affected components.",
       "published": "2026-12-07T02:22:48Z",
-      "updated": "2026-12-07T02:22:48Z",
+      "updated": "2026-12-16T19:06:45Z",
       "references": [
-        "https://github.com/NousResearch/hermes-agent/security/advisories/GHSA-rfch-f32v-386j"
+        "https://github.com/NousResearch/hermes-agent/security/advisories/GHSA-rfch-f32v-386j",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-153028"
       ],
       "source": "GitHub Security Advisory",
       "repository": "nousresearch/hermes-agent",
       "github_advisory_url": "https://github.com/NousResearch/hermes-agent/security/advisories/GHSA-rfch-f32v-386j",
-      "nvd_url": null,
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153028",
       "cvss_score": 6.7,
       "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:H/I:H/A:H",
       "cwe_ids": [
@@ -778,7 +980,8 @@
         "jcardonne"
       ],
       "aliases": [
-        "GHSA-rfch-f32v-386j"
+        "GHSA-rfch-f32v-386j",
+        "CVE-2026-153028"
       ],
       "source_feed": "ghsa-without-cve"
     },
