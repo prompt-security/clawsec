@@ -2,7 +2,7 @@
   "version": 1,
   "repository": "prompt-security/clawsec",
   "archive_started_at": "2026-06-11T05:30:48.094Z",
-  "updated_at": "2026-12-24T03:23:13.199Z",
+  "updated_at": "2026-12-25T03:23:33.238Z",
   "daily": {
     "views": [
       {
@@ -12770,6 +12770,62 @@
       {
         "captured_at": "2026-12-24T03:23:13.199Z",
         "date": "2026-12-24",
+        "entries": [
+          {
+            "referrer": "github.com",
+            "count": 48,
+            "uniques": 42
+          },
+          {
+            "referrer": "Google",
+            "count": 33,
+            "uniques": 19
+          },
+          {
+            "referrer": "prompt.security",
+            "count": 7,
+            "uniques": 6
+          },
+          {
+            "referrer": "linkedin.com",
+            "count": 4,
+            "uniques": 3
+          },
+          {
+            "referrer": "teams.public.onecdn.static.microsoft",
+            "count": 3,
+            "uniques": 2
+          },
+          {
+            "referrer": "Bing",
+            "count": 2,
+            "uniques": 2
+          },
+          {
+            "referrer": "DuckDuckGo",
+            "count": 2,
+            "uniques": 1
+          },
+          {
+            "referrer": "Baidu",
+            "count": 1,
+            "uniques": 1
+          },
+          {
+            "referrer": "chatgpt.com",
+            "count": 1,
+            "uniques": 1
+          },
+          {
+            "referrer": "search.brave.com",
+            "count": 1,
+            "uniques": 1
+          }
+        ]
+      },
+      {
+        "captured_at": "2026-12-25T03:23:33.238Z",
+        "date": "2026-12-25",
         "entries": [
           {
             "referrer": "github.com",
@@ -25826,6 +25882,72 @@
             "uniques": 3
           }
         ]
+      },
+      {
+        "captured_at": "2026-12-25T03:23:33.238Z",
+        "date": "2026-12-25",
+        "entries": [
+          {
+            "path": "/prompt-security/clawsec",
+            "title": "Overview",
+            "count": 206,
+            "uniques": 153
+          },
+          {
+            "path": "/prompt-security/clawsec/pulls",
+            "title": "/pulls",
+            "count": 21,
+            "uniques": 12
+          },
+          {
+            "path": "/prompt-security/clawsec/issues",
+            "title": "/issues",
+            "count": 10,
+            "uniques": 9
+          },
+          {
+            "path": "/prompt-security/clawsec/discussions",
+            "title": "/discussions",
+            "count": 10,
+            "uniques": 5
+          },
+          {
+            "path": "/prompt-security/clawsec/actions",
+            "title": "/actions",
+            "count": 6,
+            "uniques": 2
+          },
+          {
+            "path": "/prompt-security/clawsec/releases",
+            "title": "/releases",
+            "count": 5,
+            "uniques": 4
+          },
+          {
+            "path": "/prompt-security/clawsec/pull/426",
+            "title": "/pull/426",
+            "count": 5,
+            "uniques": 2
+          },
+          {
+            "path": "/prompt-security/clawsec/wiki",
+            "title": "/wiki",
+            "count": 4,
+            "uniques": 4
+          },
+          {
+            "path": "/prompt-security/clawsec/blob/main/public/video/soul-guardian-demo.mp4",
+            "title": "/blob/main/public/video/soul-guardian-demo.mp4",
+            "count": 4,
+            "uniques": 3
+          },
+          {
+            "path": "/prompt-security/clawsec/tree/main/skills",
+            "title": "/tree/main/skills",
+            "count": 4,
+            "uniques": 3
+          }
+        ]
       }
     ]
   },
@@ -28185,6 +28307,18 @@
     {
       "captured_at": "2026-12-24T03:23:13.199Z",
       "date": "2026-12-24",
+      "views_window": {
+        "count": 406,
+        "uniques": 252
+      },
+      "clones_window": {
+        "count": 5469,
+        "uniques": 1392
+      }
+    },
+    {
+      "captured_at": "2026-12-25T03:23:33.238Z",
+      "date": "2026-12-25",
       "views_window": {
         "count": 406,
         "uniques": 252
