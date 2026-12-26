@@ -1,8 +1,43 @@
 {
   "version": "0.0.3",
-  "updated": "2026-12-23T06:04:41Z",
+  "updated": "2026-12-26T06:04:40Z",
   "description": "Community-driven security advisory feed for ClawSec. Automatically updated with OpenClaw-related CVEs from NVD and community-reported security incidents.",
   "advisories": [
+    {
+      "id": "CVE-2026-159434",
+      "severity": "medium",
+      "type": "unknown_cwe_346",
+      "nvd_category_id": "CWE-346",
+      "title": "OpenClaw mcporter 0.11.0 before 0.20.1 contains an origin validation error in serveHttp() that route...",
+      "description": "OpenClaw mcporter 0.11.0 before 0.20.1 contains an origin validation error in serveHttp() that routes /mcp requests without checking Host or Origin headers or requiring authentication. Attackers can use DNS rebinding from a malicious website to call bridged MCP tools with arbitrary arguments, such as reading and writing files.",
+      "affected": [
+        "openclaw@*"
+      ],
+      "platforms": [
+        "openclaw"
+      ],
+      "action": "Review and update affected components. See NVD for remediation details.",
+      "published": "2026-12-24T14:19:39.390",
+      "references": [
+        "https://github.com/openclaw/mcporter/blob/v0.20.0/src/serve.ts#L62-L110",
+        "https://github.com/openclaw/mcporter/commit/67aebf8000da38b252dbe587ec31c8e90df623f1",
+        "https://github.com/openclaw/mcporter/commit/d4f510efa30573f0b9149bc642110e1b69b5b360"
+      ],
+      "cvss_score": 6.8,
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159434",
+      "exploitability_score": "medium",
+      "exploitability_rationale": "Medium CVSS score (6.8); network accessible",
+      "attack_vector_analysis": {
+        "is_network_accessible": true,
+        "requires_authentication": false,
+        "requires_user_interaction": true,
+        "complexity": "high"
+      },
+      "exploit_detection": {
+        "exploit_available": false,
+        "exploit_sources": []
+      }
+    },
     {
       "id": "CVE-2026-156522",
       "severity": "medium",
@@ -2448,8 +2483,8 @@
       "severity": "medium",
       "type": "server_side_request_forgery",
       "nvd_category_id": "CWE-918",
-      "title": "OpenClaw Windows Node through 2026.11.3 contains a server-side request forgery vulnerability in the ...",
-      "description": "OpenClaw Windows Node through 2026.11.3 contains a server-side request forgery vulnerability in the canvas.present capability that bypasses URL risk evaluation enforced by canvas.navigate. Attackers with gateway or agent access can issue canvas.present to make the node's WebView send requests to localhost, private networks, or tailnet services from the user's machine.",
+      "title": "OpenClaw Windows Node through 2026.12.16 contains a server-side request forgery vulnerability in the...",
+      "description": "OpenClaw Windows Node through 2026.12.16 contains a server-side request forgery vulnerability in the canvas.present capability that bypasses URL risk evaluation enforced by canvas.navigate. Attackers with gateway or agent access can issue canvas.present to make the node's WebView send requests to localhost, private networks, or tailnet services from the user's machine.",
       "affected": [
         "openclaw@*"
       ],
