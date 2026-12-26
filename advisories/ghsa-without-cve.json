@@ -1,6 +1,6 @@
 {
   "version": "0.1.0",
-  "updated": "2026-12-23T06:04:41Z",
+  "updated": "2026-12-26T06:04:40Z",
   "description": "Provisional ClawSec advisory feed for public GitHub Security Advisories that do not yet have CVE identifiers.",
   "stale_after_days": 60,
   "semantics": {
@@ -5124,7 +5124,7 @@
         "CWE-522"
       ],
       "credits": [
-        "lewiswigmore"
+        "lew155s"
       ],
       "aliases": [
         "GHSA-prwc-c6w5-mmgr",
@@ -5171,7 +5171,7 @@
         "CWE-522"
       ],
       "credits": [
-        "lewiswigmore"
+        "lew155s"
       ],
       "aliases": [
         "GHSA-v54h-q2vx-vgg4",
