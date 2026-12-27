@@ -2,7 +2,7 @@
   "version": 1,
   "repository": "prompt-security/clawsec",
   "archive_started_at": "2026-06-11T05:30:48.094Z",
-  "updated_at": "2026-12-26T03:22:17.847Z",
+  "updated_at": "2026-12-27T03:24:40.463Z",
   "daily": {
     "views": [
       {
@@ -1069,6 +1069,11 @@
         "timestamp": "2026-12-24T00:00:00Z",
         "count": 36,
         "uniques": 27
+      },
+      {
+        "timestamp": "2026-12-25T00:00:00Z",
+        "count": 19,
+        "uniques": 17
       }
     ],
     "clones": [
@@ -2136,6 +2141,11 @@
         "timestamp": "2026-12-24T00:00:00Z",
         "count": 542,
         "uniques": 203
+      },
+      {
+        "timestamp": "2026-12-25T00:00:00Z",
+        "count": 340,
+        "uniques": 152
       }
     ]
   },
@@ -12950,6 +12960,62 @@
           },
           {
             "referrer": "statics.teams.cdn.office.net",
+            "count": 1,
+            "uniques": 1
+          }
+        ]
+      },
+      {
+        "captured_at": "2026-12-27T03:24:40.463Z",
+        "date": "2026-12-27",
+        "entries": [
+          {
+            "referrer": "github.com",
+            "count": 52,
+            "uniques": 42
+          },
+          {
+            "referrer": "Google",
+            "count": 33,
+            "uniques": 19
+          },
+          {
+            "referrer": "prompt.security",
+            "count": 6,
+            "uniques": 5
+          },
+          {
+            "referrer": "linkedin.com",
+            "count": 3,
+            "uniques": 3
+          },
+          {
+            "referrer": "teams.public.onecdn.static.microsoft",
+            "count": 3,
+            "uniques": 2
+          },
+          {
+            "referrer": "DuckDuckGo",
+            "count": 2,
+            "uniques": 1
+          },
+          {
+            "referrer": "Baidu",
+            "count": 1,
+            "uniques": 1
+          },
+          {
+            "referrer": "Bing",
+            "count": 1,
+            "uniques": 1
+          },
+          {
+            "referrer": "link.zhihu.com",
+            "count": 1,
+            "uniques": 1
+          },
+          {
+            "referrer": "search.brave.com",
             "count": 1,
             "uniques": 1
           }
@@ -26090,6 +26156,72 @@
             "uniques": 3
           }
         ]
+      },
+      {
+        "captured_at": "2026-12-27T03:24:40.463Z",
+        "date": "2026-12-27",
+        "entries": [
+          {
+            "path": "/prompt-security/clawsec",
+            "title": "Overview",
+            "count": 198,
+            "uniques": 142
+          },
+          {
+            "path": "/prompt-security/clawsec/pulls",
+            "title": "/pulls",
+            "count": 19,
+            "uniques": 12
+          },
+          {
+            "path": "/prompt-security/clawsec/issues",
+            "title": "/issues",
+            "count": 12,
+            "uniques": 10
+          },
+          {
+            "path": "/prompt-security/clawsec/discussions",
+            "title": "/discussions",
+            "count": 12,
+            "uniques": 5
+          },
+          {
+            "path": "/prompt-security/clawsec/wiki",
+            "title": "/wiki",
+            "count": 6,
+            "uniques": 6
+          },
+          {
+            "path": "/prompt-security/clawsec/pull/426",
+            "title": "/pull/426",
+            "count": 5,
+            "uniques": 2
+          },
+          {
+            "path": "/prompt-security/clawsec/blob/main/public/video/soul-guardian-demo.mp4",
+            "title": "/blob/main/public/video/soul-guardian-demo.mp4",
+            "count": 4,
+            "uniques": 3
+          },
+          {
+            "path": "/prompt-security/clawsec/blob/main/skills/soul-guardian/SKILL.md",
+            "title": "/blob/main/skills/soul-guardian/SKILL.md",
+            "count": 4,
+            "uniques": 3
+          },
+          {
+            "path": "/prompt-security/clawsec/releases",
+            "title": "/releases",
+            "count": 4,
+            "uniques": 3
+          },
+          {
+            "path": "/prompt-security/clawsec/tree/main/skills",
+            "title": "/tree/main/skills",
+            "count": 4,
+            "uniques": 3
+          }
+        ]
       }
     ]
   },
@@ -28480,6 +28612,18 @@
       "clones_window": {
         "count": 5152,
         "uniques": 1472
+      }
+    },
+    {
+      "captured_at": "2026-12-27T03:24:40.463Z",
+      "date": "2026-12-27",
+      "views_window": {
+        "count": 403,
+        "uniques": 258
+      },
+      "clones_window": {
+        "count": 5151,
+        "uniques": 1454
       }
     }
   ]
