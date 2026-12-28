@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.0.8] - 2026-12-28
+
+### Fixed
+
+- Run Bandit with `-q` so recursive progress output cannot corrupt its JSON stdout and silently drop SAST findings on large targets.
+
 ## [0.0.7] - 2026-06-23
 
 ### Changed

@@ -201,7 +201,9 @@ async function runBandit(targetPath) {
   try {
     // Run Bandit with JSON output
     // NOTE: Bandit exits non-zero when findings are present
-    const args = ["-r", targetPath, "-f", "json"];
+    // Use -q so recursive progress output ("Working...") stays off stdout and
+    // cannot corrupt the JSON stream on large targets.
+    const args = ["-q", "-r", targetPath, "-f", "json"];
 
     // Only add -c flag if pyproject.toml exists
     if (hasPyproject) {
