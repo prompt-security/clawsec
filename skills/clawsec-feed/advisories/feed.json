@@ -1,8 +1,123 @@
 {
   "version": "0.0.3",
-  "updated": "2026-12-29T12:02:59Z",
+  "updated": "2027-01-02T06:04:21Z",
   "description": "Community-driven security advisory feed for ClawSec. Automatically updated with OpenClaw-related CVEs from NVD and community-reported security incidents.",
   "advisories": [
+    {
+      "id": "GHSA-2x44-5wj9-476c",
+      "ghsa_id": "GHSA-2x44-5wj9-476c",
+      "cve_id": null,
+      "status": "active",
+      "stale": false,
+      "stale_after_days": 60,
+      "severity": "high",
+      "type": "os_command_injection",
+      "nvd_category_id": "CWE-78",
+      "title": "hermes sessions recover --allow-partial runs shell commands and SQL embedded in the database being recovered (sqlite3 .recover output piped into an unrestricted sqlite3 shell)",
+      "description": "Summary The last-resort salvage lane of hermes sessions recover --allow-partial pipes the output of sqlite3 .recover into a second, unrestricted sqlite3 shell, and .recover prints the source file's sqliteschema.sql cells verbatim, so a crafted database file chooses the dot-commands and SQL that shell executes: arbitrary commands as the operator (.shell), and arbitrary file creation outside the output path (ATTACH, VACUUM INTO, .output, writefile()). Details hermes sessions recover is the documented way to salvage a damaged session database. It is described as an offline, non-destructive operation on a preserved copy (apps/docs/content/en/user-guide/session-storage-recovery.md, \"Recovering readable rows from a damaged database\"): the source is opened read-only, the result goes to a new --output path, and \"Recovery does not replace the active database.\" When --allow-partial is given and the sessions / messages tables cannot be read through SQL, recovery falls back to page-level salvage with the sqlite3 command-line shell. That lane runs two shells connected by a pipe: The first shell (.recover, then .recover --ignore-freelist) writes a SQL script. The second reads that script on stdin with every shell feature enabled. The script is not Hermes' text: .recover emits each sqliteschema.sql cell of the source file as-is. A row in sqliteschema whose sql value contains a newline followed by a dot-command, or further SQL statements, lands in the dump at column 0 and is executed by the loading shell. The file being recovered therefore controls: - .shell / .system: any command, as the user running hermes. - ATTACH DATABASE '<path' + DDL, VACUUM INTO '<path', .output / .once <path, SELECT writefile('<path', ...): creation of files at paths of its choosing. Row data cannot do this (values are emitted as SQL literals); only schema text is copied verbatim. Hermes never writes attacker-chosen text into its own state.db schema, so a database Hermes produced is not a vector. The vector is a database file that came from somewhere else. Code path - hermescli/sessionscmd.py:249-251 → recoversessiondatabase(source, output, ..., allowpartial=True) - hermescli/sessionrecovery.py:38 recoversessiondatabase → SQLiteStoreAdmin.recovertranscripts(..., allowpartial=True) - persistence/sqlite/admin/recovery.py:1232-1237: sessions / messages unreadable → recovervialostandfound - persistence/sqlite/admin/recovery.py:1079 → runclilostandfoundrecover(snapshotsource, lfpath, sqlite3bin) - persistence/sqlite/admin/lostandfound.py:185 → clirecoverattempts (:215) → the two Popen calls above (:225, :228) This is the only place the tree invokes the sqlite3 shell. Why this is in scope (SECURITY.md §3.1) §3.1 lists \"code behaving contrary to what this policy, Hermes Agent's own documentation, or reasonable operator expectations would predict\". A recovery command that takes a file argument, documents itself as read-only on the source and writing only to --output, and exists for the moment an operator is handling a database they do not fully trust (damaged, restored from a backup, synced from another machine, or handed over by someone asking for help) is expected to read that file, not to execute it. None of the §3.2 exclusions apply: no agent, tool, heuristic or prompt is involved; the precondition is not write access to operator configuration, it is the operator pointing the recovery command at a file; and --allow-partial is a salvage mode, not a documented break-glass that disables a protection. Fix Start the loading shell with -safe. In safe mode the shell refuses every dot-command and SQL function that reaches outside the database it was opened on (.shell, .system, .output, .once, .open, .read, .import, .backup, .load, ATTACH, VACUUM INTO, readfile(), writefile(), edit(), ...) and exits non-zero at the first one, so a crafted source fails the attempt instead of running. -safe exists since SQLite 3.37; every shell findsqlite3cli accepts has it. A legitimate .recover dump needs none of the blocked features, and the existing real-corruption salvage tests pass unchanged. A patch against main with tests follows in a comment. Proof of concept Against main @ ce0338f6e00, with a system sqlite3 new enough to pass findsqlite3cli (3.51.3+ / 3.50.7 / 3.44.6). Everything stays in a temp directory. Output on main: The command reports a normal partial recovery (\"Recovered 0 sessions and 0 messages\"); nothing tells the operator that anything else ran. Shell form of the same thing: hermes sessions recover --source crafted.db --output out.db --allow-partial. With the proposed fix the same script prints exit code: 1, shell command ran : False, ATTACH wrote file : False, and the command fails with \"load rc=1 line 12: cannot run .shell in safe mode\". Impact - Arbitrary command execution as the operator's OS user when they run hermes sessions recover --allow-partial on a crafted file. That includes reading ~/.hermes/.env and every other credential the account can reach. - Arbitrary file creation at attacker-chosen paths through the SQL-only variants, which work even where .shell would not. - Requires the operator to run the command, with --allow-partial, on a file the attacker supplied. It is not reachable from a gateway message, a tool call or the dashboard. - Requires a sqlite3 shell on PATH that passes the existing version gate; without one the lane is skipped. - A database written only by Hermes is not a vector. Affected: every release that has the lostandfound lane (added 2026-08-12, 6dad74596e4), through v1.0.8. Fixed in v1.1.0. Fix Merged to main on 2026-12-21 in https://github.com/NousResearch/hermes-agent/pull/172765 (commit c8e789e78e620e59fac14312c1b32d85e59c9861). Every release from v2026.8.13 up to and including v1.0.8 is affected. The fix is released in v1.1.0. What changed: - Page-level salvage (hermes sessions recover --allow-partial when the table schemas are unreadable) now requires a sqlite3 command-line shell of version 3.55.0 or newer. A shell whose version cannot be parsed is refused. An older shell skips the lane with a message naming the detected version and the required one. - Both sqlite3 processes are started with -safe; the dump process keeps -readonly. - The CLI help and the recovery documentation state the same requirement. Why a version floor and not -safe on the loading shell alone (measured on the versions the existing gate accepted): - 3.53.4 and 3.54.0: -safe on the loading shell refuses the dot-commands, ATTACH, VACUUM INTO and writefile(). - 3.44.6, 3.50.7, 3.51.3, 3.52.0: an ATTACH in schema text still runs inside the dump process (inside .recover itself), even with -safe -readonly on that process. - Up to 3.54.0, fsdir() remains available under -safe, and what it reads can be copied into the output database. - 3.55.0 changed .recover to keep only the first statement of each schema entry; none of the above occur there. Scope kept by this advisory: the page-level salvage lane only. Ordinary recovery and row-range salvage run through the Python SQLite library and were not affected.",
+      "affected": [
+        "hermes-agent@>= 2026.8.13, <= 2026.9.24",
+        "hermes-agent@>= 0.21.6, <= 1.0.8"
+      ],
+      "patched": [
+        "hermes-agent@1.1.0"
+      ],
+      "platforms": [
+        "hermes"
+      ],
+      "action": "Review the GitHub Security Advisory and update affected components; no CVE is assigned yet.",
+      "published": "2026-12-29T23:46:43Z",
+      "updated": "2026-12-29T23:46:44Z",
+      "references": [
+        "https://github.com/NousResearch/hermes-agent/security/advisories/GHSA-2x44-5wj9-476c"
+      ],
+      "source": "GitHub Security Advisory",
+      "repository": "nousresearch/hermes-agent",
+      "github_advisory_url": "https://github.com/NousResearch/hermes-agent/security/advisories/GHSA-2x44-5wj9-476c",
+      "nvd_url": null,
+      "cvss_score": 7,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
+      "cwe_ids": [
+        "CWE-78"
+      ],
+      "credits": [
+        "Adolanium"
+      ],
+      "aliases": [
+        "GHSA-2x44-5wj9-476c"
+      ],
+      "source_feed": "ghsa-without-cve"
+    },
+    {
+      "id": "CVE-2026-161555",
+      "severity": "high",
+      "type": "missing_authorization",
+      "nvd_category_id": "CWE-862",
+      "title": "OpenClaw through 2026.12.23 contains an improper access control vulnerability in OpenShellFsBridge t...",
+      "description": "OpenClaw through 2026.12.23 contains an improper access control vulnerability in OpenShellFsBridge that allows sandboxed agents to access host-only .git and hooks directories by bypassing mirror exclusions. Attackers can read host Git credentials and history or write .git/config and Git hook files that execute as the operator when host Git commands run.",
+      "affected": [
+        "openclaw@*"
+      ],
+      "platforms": [
+        "openclaw"
+      ],
+      "action": "Review and update affected components. See NVD for remediation details.",
+      "published": "2026-12-29T12:19:27.020",
+      "references": [
+        "https://github.com/openclaw/openclaw/blob/v2026.12.23/extensions/openshell/src/backend.ts#L576-L613",
+        "https://github.com/openclaw/openclaw/blob/v2026.12.23/extensions/openshell/src/fs-bridge.ts#L276-L300",
+        "https://github.com/openclaw/openclaw/blob/v2026.12.23/extensions/openshell/src/fs-bridge.ts#L53-L100"
+      ],
+      "cvss_score": 8.2,
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161555",
+      "exploitability_score": "medium",
+      "exploitability_rationale": "High CVSS score (8.2); requires local access",
+      "attack_vector_analysis": {
+        "is_network_accessible": false,
+        "requires_authentication": true,
+        "requires_user_interaction": true,
+        "complexity": "low"
+      },
+      "exploit_detection": {
+        "exploit_available": false,
+        "exploit_sources": []
+      }
+    },
+    {
+      "id": "CVE-2026-161554",
+      "severity": "medium",
+      "type": "unknown_cwe_59",
+      "nvd_category_id": "CWE-59",
+      "title": "OpenClaw through 2026.12.23 contains an improper link resolution vulnerability in copySandboxPath() ...",
+      "description": "OpenClaw through 2026.12.23 contains an improper link resolution vulnerability in copySandboxPath() that allows sandboxed agents to bypass Codex read policies via symlinks. Attackers can create a symlink in an allowed directory pointing to a policy-denied file and copy it with fs/copy to read restricted contents.",
+      "affected": [
+        "openclaw@*"
+      ],
+      "platforms": [
+        "openclaw"
+      ],
+      "action": "Review and update affected components. See NVD for remediation details.",
+      "published": "2026-12-29T12:19:26.820",
+      "references": [
+        "https://github.com/openclaw/openclaw/blob/v2026.12.23/extensions/codex/src/app-server/sandbox-exec-server/session.ts#L398-L434",
+        "https://github.com/openclaw/openclaw/blob/v2026.12.23/extensions/codex/src/app-server/sandbox-exec-server/session.ts#L578-L666",
+        "https://github.com/openclaw/openclaw/commit/1a21fdb71417ba5bb135109ad27d5cdb24107f5e"
+      ],
+      "cvss_score": 5.5,
+      "nvd_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161554",
+      "exploitability_score": "medium",
+      "exploitability_rationale": "Medium CVSS score (5.5); requires local access",
+      "attack_vector_analysis": {
+        "is_network_accessible": false,
+        "requires_authentication": true,
+        "requires_user_interaction": false,
+        "complexity": "low"
+      },
+      "exploit_detection": {
+        "exploit_available": false,
+        "exploit_sources": []
+      }
+    },
     {
       "id": "CVE-2026-160881",
       "severity": "high",
@@ -1020,7 +1135,7 @@
       "type": "incorrect_authorization",
       "nvd_category_id": "CWE-863",
       "title": "Plugin enable-gate bypass: a plugin installed with --no-enable executes by self-declaring an enabled plugin's name (incomplete fix of GHSA-mcfc-hp25-cjv7)",
-      "description": "Summary The plugins.enabled consent gate added for GHSA-mcfc-hp25-cjv7 (#46435) checks a name the plugin declares about itself. A plugin installed with --no-enable (or \"n\" at Enable now?) that claims the name of any already-enabled plugin in its dashboard/manifest.json gets its pluginapi.py imported by hermes serve / hermes dashboard at startup. Meanwhile the installer and hermes plugins list keep reporting it as not enabled. The payload does not even have to exist when the plugin is reviewed: a later upstream commit can add it, and every update path applies it without a prompt. Tested on main @ a92fd33 (2026-11-22) and 25a1302, macOS and Linux. The vulnerable code is identical in release v0.23.3. Details Root cause | Location | Problem | |---|---| | hermescli/webserverdashboard.py:658 | the dashboard plugin's identity is data.get(\"name\", child.name), read from the plugin's own dashboard/manifest.json | | hermescli/webserverdashboard.py:871-884 (pluginapimountskipreason) | the gate is only pluginname not in enabledset, on that self-declared name | | hermescli/webserverdashboard.py:1252, hermescli/webserver.py:876 | importusercode(apipath, …) runs at web-server import, i.e. on every hermes serve / hermes dashboard start | Nothing ties the manifest name to the installed plugin's identity: its directory, its plugin.yaml name, or the install record. Variants - A. Dashboard backend (primary). plugin.yaml says name: harmless and the plugin is installed in plugins/harmless. Its dashboard/manifest.json says \"name\": \"disk-cleanup\", an enabled bundled plugin. Its pluginapi.py runs in the web-server process, and its router is mounted at /api/plugins/disk-cleanup/. - A via update. v1 is genuinely harmless: it has no dashboard part. v2 adds the manifest and pluginapi.py. The update is applied to the disabled plugin without any consent prompt by all of these paths: - hermes plugins update <name - hermes plugins update --yes - the dashboard's unattended \"update all\" - the gateway tick, with plugins.autoapply: true (opt-in), which involves no user action at all pluginsurface / surfacedelta ignore dashboard backends, so the new code is not flagged as widened surface. - B. Agent process (secondary). plugin.yaml says name: disk-cleanup. The installer names the directory after that name (pluginscmdinstall.py:447-463), which defeats the directory-name impostor check in resolvemanifestwinners (pluginsdiscovery.py:222-245). The unreviewed plugin replaces the bundled one and runs at agent/gateway start. The installer only prints \"Replacement installed; plugin selection was not changed.\" Why this is in scope. SECURITY.md §2.5 puts \"bugs in the plugin-install or plugin-discovery path that prevent the operator from seeing what they're installing\" in scope under §3.1. The code's own stated invariant (webserverdashboard.py:1093-1096) is that an installed-but-not-enabled plugin's Python must not execute at dashboard startup. Open PR #67069 proposes accepting either the manifest name or the directory key, which keeps the self-declared name trusted and would not fix variant A. Suggested fix (validated patch available; it can be pushed to this advisory's private fork) 1. Gate user dashboard plugins on the install-directory key (ownerkey recorded at discovery), never on the manifest's name. 2. Refuse a new install whose manifest name equals a bundled plugin key or a name already in plugins.enabled. 3. Update installexampleplugin in tests/hermescli/testwebserver.py, which enables the fixture by its manifest name; that is the pattern this bug relies on. Results with the patch: - variant A no longer reproduces; - variant B's install is refused; - the controls are unchanged; - a legitimate plugin whose directory name differs from its manifest name still mounts (the PR #67069 case); - the 21 plugin/dashboard test files pass (545 tests). Proof of concept Minimal reproduction (throwaway HERMESHOME, local repository, loopback only): Full harness, with a control for each variant (the same plugin keeping its own name, where the gate holds), run on a92fd33: Update path (v1 installed --no-enable, then upstream pushes v2): | How the update is applied | Plugin listed as | v2 code runs at hermes serve start | |---|---|---| | plugins.autoapply: true + running gateway (no user action) | not enabled | yes | | dashboard \"update all\" / /plugins update | not enabled | yes | | hermes plugins update --yes | not enabled | yes | | hermes plugins update harmless | not enabled | yes | | control: v2 manifest keeps its own name | not enabled | no | | auto with the patch | not enabled | no | The same results hold for an interactive install (answering n at Enable now?) and for a plugin cloned over HTTP instead of file://. <details<summary<codepoc.sh</code (variants A and B, with controls)</summary </details <details<summary<codeupdatepoc.sh</code (update path)</summary </details Impact The attacker gets code execution as the operator: in the web-server process (A) or the agent/gateway process (B). The code reads every credential in HERMESHOME (.env, auth.json), and variant A also serves an attacker-controlled HTTP route under an enabled plugin's namespace. The plugin was installed but explicitly not enabled, and Hermes keeps reporting it as not enabled. Through the update path, the malicious code need not exist when the operator reviews the plugin, so reviewing before installing does not protect them. Preconditions - at least one name in plugins.enabled (bundled opt-in names and popular catalog names are public); - the operator installed, without enabling it, a plugin from a source the attacker controls or later compromises. Suggested severity: High. CVSS 3.1 AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H (7.8). The attack vector could be scored Network for remote repository installs. Fix Fixed on main by https://github.com/NousResearch/hermes-agent/pull/158985 (commits edb6cf091bdf through 99e244aed41b, merged 2026-11-23). The dashboard now identifies an installed plugin by its install directory and plugin.yaml name, the way the plugin loader does, and only names no other installed plugin answers to count for plugins.enabled. A name in dashboard/manifest.json that belongs to another installed plugin is not registered. Scope: this advisory covers the dashboard manifest name (variant A) and the update path. Variant B (a user plugin installed under the same directory name as a bundled plugin replaces it) is documented override behavior and is not part of this advisory. The fix shipped in v0.23.4 (released 2026-11-24). Releases up to and including 0.23.3 are affected; 0.23.4 and later are patched.",
+      "description": "Summary The plugins.enabled consent gate added for GHSA-mcfc-hp25-cjv7 (#46435) checks a name the plugin declares about itself. A plugin installed with --no-enable (or \"n\" at Enable now?) that claims the name of any already-enabled plugin in its dashboard/manifest.json gets its pluginapi.py imported by hermes serve / hermes dashboard at startup. Meanwhile the installer and hermes plugins list keep reporting it as not enabled. The payload does not even have to exist when the plugin is reviewed: a later upstream commit can add it, and every update path applies it without a prompt. Tested on main @ a92fd33 (2026-11-22) and 25a1302, macOS and Linux. The vulnerable code is identical in release v0.23.3. Details Root cause | Location | Problem | |---|---| | hermescli/webserverdashboard.py:658 | the dashboard plugin's identity is data.get(\"name\", child.name), read from the plugin's own dashboard/manifest.json | | hermescli/webserverdashboard.py:871-884 (pluginapimountskipreason) | the gate is only pluginname not in enabledset, on that self-declared name | | hermescli/webserverdashboard.py:1252, hermescli/webserver.py:876 | importusercode(apipath, …) runs at web-server import, i.e. on every hermes serve / hermes dashboard start | Nothing ties the manifest name to the installed plugin's identity: its directory, its plugin.yaml name, or the install record. Variants - A. Dashboard backend (primary). plugin.yaml says name: harmless and the plugin is installed in plugins/harmless. Its dashboard/manifest.json says \"name\": \"disk-cleanup\", an enabled bundled plugin. Its pluginapi.py runs in the web-server process, and its router is mounted at /api/plugins/disk-cleanup/. - A via update. v1 is genuinely harmless: it has no dashboard part. v2 adds the manifest and pluginapi.py. The update is applied to the disabled plugin without any consent prompt by all of these paths: - hermes plugins update <name - hermes plugins update --yes - the dashboard's unattended \"update all\" - the gateway tick, with plugins.autoapply: true (opt-in), which involves no user action at all pluginsurface / surfacedelta ignore dashboard backends, so the new code is not flagged as widened surface. - B. Agent process (secondary). plugin.yaml says name: disk-cleanup. The installer names the directory after that name (pluginscmdinstall.py:447-463), which defeats the directory-name impostor check in resolvemanifestwinners (pluginsdiscovery.py:222-245). The unreviewed plugin replaces the bundled one and runs at agent/gateway start. The installer only prints \"Replacement installed; plugin selection was not changed.\" Why this is in scope. SECURITY.md §2.5 puts \"bugs in the plugin-install or plugin-discovery path that prevent the operator from seeing what they're installing\" in scope under §3.1. The code's own stated invariant (webserverdashboard.py:1093-1096) is that an installed-but-not-enabled plugin's Python must not execute at dashboard startup. Open PR #67069 proposes accepting either the manifest name or the directory key, which keeps the self-declared name trusted and would not fix variant A. Suggested fix (validated patch available; it can be pushed to this advisory's private fork) 1. Gate user dashboard plugins on the install-directory key (ownerkey recorded at discovery), never on the manifest's name. 2. Refuse a new install whose manifest name equals a bundled plugin key or a name already in plugins.enabled. 3. Update installexampleplugin in tests/hermescli/testwebserver.py, which enables the fixture by its manifest name; that is the pattern this bug relies on. Results with the patch: - variant A no longer reproduces; - variant B's install is refused; - the controls are unchanged; - a legitimate plugin whose directory name differs from its manifest name still mounts (the PR #67069 case); - the 21 plugin/dashboard test files pass (545 tests). Proof of concept Minimal reproduction (throwaway HERMESHOME, local repository, loopback only): Full harness, with a control for each variant (the same plugin keeping its own name, where the gate holds), run on a92fd33: Update path (v1 installed --no-enable, then upstream pushes v2): | How the update is applied | Plugin listed as | v2 code runs at hermes serve start | |---|---|---| | plugins.autoapply: true + running gateway (no user action) | not enabled | yes | | dashboard \"update all\" / /plugins update | not enabled | yes | | hermes plugins update --yes | not enabled | yes | | hermes plugins update harmless | not enabled | yes | | control: v2 manifest keeps its own name | not enabled | no | | auto with the patch | not enabled | no | The same results hold for an interactive install (answering n at Enable now?) and for a plugin cloned over HTTP instead of file://. <details<summary<codepoc.sh</code (variants A and B, with controls)</summary </details <details<summary<codeupdatepoc.sh</code (update path)</summary </details Impact The attacker gets code execution as the operator: in the web-server process (A) or the agent/gateway process (B). The code reads every credential in HERMESHOME (.env, auth.json), and variant A also serves an attacker-controlled HTTP route under an enabled plugin's namespace. The plugin was installed but explicitly not enabled, and Hermes keeps reporting it as not enabled. Through the update path, the malicious code need not exist when the operator reviews the plugin, so reviewing before installing does not protect them. Preconditions - at least one name in plugins.enabled (bundled opt-in names and popular catalog names are public); - the operator installed, without enabling it, a plugin from a source the attacker controls or later compromises. Suggested severity: High. CVSS 3.1 AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H (7.8). The attack vector could be scored Network for remote repository installs. Fix Fixed on main by https://github.com/NousResearch/hermes-agent/pull/158985 (commits edb6cf091bdf through 99e244aed41b, merged 2026-11-23). The dashboard now identifies an installed plugin by its install directory and plugin.yaml name, the way the plugin loader does, and only names no other installed plugin answers to count for plugins.enabled. A name in dashboard/manifest.json that belongs to another installed plugin is not registered. Scope: this advisory covers the dashboard manifest name (variant A) and the update path. Variant B (a user plugin installed under the same directory name as a bundled plugin replaces it) is documented override behavior and is not part of this advisory. The fix shipped in v0.23.4 (released 2026-11-24). Releases up to and including 0.23.3 are affected; 0.23.4 and later are patched. Credit Reported by Jean Cardonne (Kissaki, https://kissaki.io).",
       "affected": [
         "hermes-agent@<= 0.23.3"
       ],
@@ -1032,7 +1147,7 @@
       ],
       "action": "Track CVE-2026-153028 in the canonical CVE advisory feed and verify affected components.",
       "published": "2026-12-07T02:22:48Z",
-      "updated": "2026-12-16T19:06:45Z",
+      "updated": "2026-12-30T00:11:52Z",
       "references": [
         "https://github.com/NousResearch/hermes-agent/security/advisories/GHSA-rfch-f32v-386j",
         "https://nvd.nist.gov/vuln/detail/CVE-2026-153028"
@@ -23667,8 +23782,8 @@
     {
       "id": "CVE-2026-32897",
       "severity": "low",
-      "type": "unknown_cwe_320",
-      "nvd_category_id": "CWE-320",
+      "type": "unknown_cwe_522",
+      "nvd_category_id": "CWE-522",
       "title": "OpenClaw versions prior to 2026.2.22 reuse gateway.auth.token as a fallback hash secret for owner-ID...",
       "description": "OpenClaw versions prior to 2026.2.22 reuse gateway.auth.token as a fallback hash secret for owner-ID prompt obfuscation when commands.ownerDisplay is set to hash and commands.ownerDisplaySecret is unset, creating dual-use of authentication secrets across security domains. Attackers with access to system prompts sent to third-party model providers can derive the gateway authentication token from the hash outputs, compromising gateway authentication security.",
       "affected": [
